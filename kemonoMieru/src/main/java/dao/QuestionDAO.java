@@ -12,9 +12,9 @@ import model.Question;
 
 public class QuestionDAO {
 	// チームのDB環境に合わせて書き換え
-	private static final String JDBC_URL = "jdbc:mysql://localhost:3306/ケモノミエールDB名?useSSL=false&serverTimezone=Asia/Tokyo&characterEncoding=utf8mb4";
-	private static final String DB_USER = "db_user";
-	private static final String DB_PASS = "db_password";
+	private static final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
+	private static final String DB_USER = "keg_user";
+	private static final String DB_PASS = "keg_password";
 
 	public List<Question> findAllQuestions() {
 		List<Question> questionList = new ArrayList<>();
