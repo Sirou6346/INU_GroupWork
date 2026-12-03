@@ -5,7 +5,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>今日の動物タイトル診断</title>
+<title>今日の動物タイトル診断 </title>
 </head>
 <body>
 	<h1>今日の動物タイトル診断</h1>
