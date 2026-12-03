@@ -1,10 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="model.User" %>
-<%
-// セッションスコープからユーザー情報を取得
-User loginUser = (User) session.getAttribute("loginUser");
-%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,7 +9,7 @@ User loginUser = (User) session.getAttribute("loginUser");
 </head>
 <body>
 	<h1>今日の動物タイトル診断</h1>
-	<a href="Question">診断スタート</a>
-	<a href="Logout">ログアウト</a>
+	<a href="QuestionServlet">診断スタート</a>
+	<a href="LogoutServlet">ログアウト</a>
 </body>
 </html>
