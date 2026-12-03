@@ -52,16 +52,16 @@
       <p>現在表示できる質問がありません。</p>
     </c:when>
     <c:otherwise>
-      <form action="${pageContext.request.contextPath}/ResultServlet" method="post">
+      <form action="${pageContext.request.contextPath}/DiagnosisServlet" method="post">
         <c:forEach var="q" items="${questionList}" varStatus="status">
           <div class="question-box">
             <div class="question-title">
-              Q<c:out value="${q.questionNo}" />. <c:out value="${q.questionText}" />
+              Q<c:out value="${status.count}" />. <c:out value="${q.questionText}" />
             </div>
             <c:forEach var="c" items="${q.choices}">
               <label class="choice-item">
                 <input type="radio"
-                       name="answer${status.index + 1}"
+                       name="answer${status.count}"
                        value="<c:out value='${c.choiceCode}' />"
                        required>
                 <c:out value="${c.choiceCode}" />： <c:out value="${c.choiceText}" />
