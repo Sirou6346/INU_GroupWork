@@ -43,7 +43,7 @@ public class QuestionServlet extends HttpServlet {
 
 		// 3. リクエストスコープに保存して Question.jsp へフォワード
 		request.setAttribute("questionList", questionList);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/question.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/question.jsp");
 		dispatcher.forward(request, response);
 	}
 }
