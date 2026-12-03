@@ -16,7 +16,13 @@ public class UserDAO {
 	
 	//　⑦データベースにユーザー名を追加する
 	public void insert(User user) {
-		String sql = "insert into users (name) values( ? )";
+		try {
+	        Class.forName("com.mysql.cj.jdbc.Driver");
+	    } catch (ClassNotFoundException e) {
+	        throw new IllegalStateException("JDBCドライバを読み込めませんでした");
+	    }
+		
+		String sql = "insert into users (user_name) values( ? )";
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
 		        PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, user.getName());
