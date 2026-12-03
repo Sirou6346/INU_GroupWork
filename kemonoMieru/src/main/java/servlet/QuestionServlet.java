@@ -24,10 +24,10 @@ public class QuestionServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		// 1. ログインチェック（セッション属性名はチームで要確認）
+		// 1. ログインチェック（Login.java の session.setAttribute("user", user) に合わせる）
 		HttpSession session = request.getSession(false);
-		if (session == null || session.getAttribute("userId") == null) {
-			response.sendRedirect(request.getContextPath() + "/LoginServlet");
+		if (session == null || session.getAttribute("user") == null) {
+			response.sendRedirect(request.getContextPath() + "/Login");
 			return;
 		}
 
@@ -43,7 +43,7 @@ public class QuestionServlet extends HttpServlet {
 
 		// 3. リクエストスコープに保存して Question.jsp へフォワード
 		request.setAttribute("questionList", questionList);
-		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/question.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/question.jsp");
 		dispatcher.forward(request, response);
 	}
 }
