@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import dao.UserDAO;
 import model.User;
 
 
@@ -39,12 +40,17 @@ public class Login extends HttpServlet {
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
 			
-			//　⑥トップ画面へフォワード
+			//　⑥データベースにユーザー名を保存する
+			UserDAO dao = new UserDAO();
+			dao.insert(user);
+			
+			//　⑧トップ画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Top.jsp");
 			dispatcher.forward(request, response);
 			
 		}else {
-			//　⑥パスワードが違ったらログイン画面に戻る
+			//　⑧パスワードが違ったらログイン画面に戻る
+			request.setAttribute("errmsg", "パスワードが一致しません");
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Login.jsp");
 			dispatcher.forward(request, response);
 		}
