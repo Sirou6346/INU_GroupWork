@@ -3,11 +3,11 @@ package model;
 import java.io.Serializable;
 
 public class Animal implements Serializable {
-    private int animalId;       // ANIMAL_ID
-    private String animalName;  // ANIMAL_NAME
-    private String description; // DESCRIPTION
-    private String imagePath;   // IMAGE_PATH
-    private int totalScore;     // TOTAL_SCORE（3～12）
+    private int animalId;       // 動物ID
+    private String animalName;  // 動物名
+    private String description; // 説明
+    private String imagePath;   // 画像
+    private int totalScore;     // 合計点（3～12）
 
     // 結果画面の全体傾向（円グラフ）集計用フィールド
     private int count;          // 診断件数
@@ -22,7 +22,8 @@ public class Animal implements Serializable {
         this.imagePath = imagePath;
         this.totalScore = totalScore;
     }
-
+    
+    // Getter（値の取得）
     public int getAnimalId() { return animalId; }
     public String getAnimalName() { return animalName; }
     public String getDescription() { return description; }
@@ -31,7 +32,7 @@ public class Animal implements Serializable {
     public int getCount() { return count; }
     public double getPercentage() { return percentage; }
     
-    
+    // Setter（値の設定）
     public void setAnimalId(int animalId) { this.animalId = animalId; }
     public void setAnimalName(String animalName) { this.animalName = animalName; }
     public void setDescription(String description) { this.description = description; }
