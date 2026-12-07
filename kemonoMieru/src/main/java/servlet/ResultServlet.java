@@ -11,7 +11,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import dao.AnimalDAO;
+import dao.ChoiceDAO;
 import dao.QuestionDAO;
+import model.Animal;
+import model.Choice;
+import model.Question;
 
 
 @WebServlet("/ResultServlet")
@@ -26,27 +31,71 @@ public class ResultServlet extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		//　②パラメータから選択肢３つを取得
+		//　パラメータから選択肢３つを取得
 		request.setCharacterEncoding("UTF-8");
 		String answer1 = request.getParameter("answer1");
 		String answer2 = request.getParameter("answer2");
 		String answer3 = request.getParameter("answer3");
 		
-		//　③セッションスコープからユーザー情報を取得
+		//　セッションスコープからユーザー情報を取得
 		HttpSession session = request.getSession();
 		//session.setAttribute("user", user);
 		
-		//　④選択肢をリストにいれる
+		//　選択肢をリストにいれる
 		List<String> answerList = new ArrayList<>();
 		answerList.add(answer1);
 		answerList.add(answer2);
 		answerList.add(answer3);
 		
-		//　⑤
-		QuestionDAO dao = new QuestionDAO();
-		// どの選択肢がどの動物の配点か一覧（choice table）をdaoでデータベースからとってくる
-		
-		
-	}
+		//　DBから質問一覧と選択肢を取得し、各問の点数と合計点を計算
+		QuestionDAO questionDAO = new QuestionDAO();
+		ChoiceDAO choiceDAO = new ChoiceDAO();
 
+		List<Question> questionList = questionDAO.findAllQuestions();
+		/*findAllQuestionsでDBから質問idと質問内容をもってきて
+		 * questionListにいれる*/
+		List<Integer> scoreList = new ArrayList<>();
+		/*選択肢３つの配点をいれるリストをつくる*/
+		int totalScore = 0;
+		/*合計点の初期化*/
+
+		for (int i = 0; i < questionList.size(); i++) {
+			int questionId = questionList.get(i).getQuestionId();
+			/*i番目の質問idを取得する*/
+			String selectedCode = answerList.get(i);
+			/*i番目の質問でユーザーが選んだ選択肢を取得する*/
+			int score = 0;
+
+			List<Choice> choices = choiceDAO.findByQuestionId(questionId);
+			/*i番目の質問idの選択肢４つを取得する*/
+
+			for (Choice c : choices) {
+				/*DBの４つの選択肢の中から、ユーザーが選んだ選択肢が
+				 * 一致するまでループで探す*/
+				if (selectedCode.equals(c.getChoiceCode())) {
+					/*一致したらその選択肢の配点をscoreにいれる*/
+					score = c.getScore();
+					break;
+				}
+			}
+
+			scoreList.add(score);
+			/*i番目の得点をリストにいれる*/
+			totalScore += score;
+			/*合計点をだす*/
+		}
+
+		//　合計点と一致する動物の情報を取得
+		AnimalDAO animalDAO = new AnimalDAO();
+		Animal resultAnimal = animalDAO.findByTotalScore(totalScore);
+
+		//　DIAGNOSIS テーブルへの保存（DiagnosisDAO）と履歴・集計の取得を行う
+		request.setAttribute("resultAnimal", resultAnimal);
+		request.setAttribute("totalScore", totalScore);
+
+		//　結果画面へフォワード
+		request.getRequestDispatcher("/WEB-INF/jsp/result.jsp").forward(request, response);
+	}
+		
 }
+

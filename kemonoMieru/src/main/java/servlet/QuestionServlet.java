@@ -27,7 +27,7 @@ public class QuestionServlet extends HttpServlet {
 		// 1. ログインチェック（Login.java の session.setAttribute("user", user) に合わせる）
 		HttpSession session = request.getSession(false);
 		if (session == null || session.getAttribute("user") == null) {
-			response.sendRedirect(request.getContextPath() + "/Login");
+			response.sendRedirect(request.getContextPath() + "/LoginServlet");
 			return;
 		}
 

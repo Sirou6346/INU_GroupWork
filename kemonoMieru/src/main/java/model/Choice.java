@@ -3,11 +3,11 @@ package model;
 import java.io.Serializable;
 
 public class Choice implements Serializable {
-	private int choiceId;
-	private int questionId;
-	private String choiceCode; // "A"～"D"
-	private String choiceText;
-	private int score;
+	private int choiceId;      // 選択肢ID
+	private int questionId;    // 質問ID
+	private String choiceCode; // 選択肢コード（A～D）
+	private String choiceText; // 選択肢テキスト
+	private int score;         // 配点
 
 	public Choice() {}
 

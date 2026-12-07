@@ -20,7 +20,7 @@ public class LoginServlet extends HttpServlet {
        
     
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Login.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/login.jsp");
 		dispatcher.forward(request, response);
 	}
 
@@ -45,13 +45,13 @@ public class LoginServlet extends HttpServlet {
 			dao.insert(user);
 			
 			//　⑧トップ画面へフォワード
-			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Top.jsp");
+			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/top.jsp");
 			dispatcher.forward(request, response);
 			
 		}else {
 			//　⑧パスワードが違ったらログイン画面に戻る
 			request.setAttribute("errmsg", "パスワードが一致しません");
-			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Login.jsp");
+			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/login.jsp");
 			dispatcher.forward(request, response);
 		}
 		

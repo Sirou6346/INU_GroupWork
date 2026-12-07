@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Question implements Serializable {
-	private int questionId;
-	private String questionText;
-	private List<Choice> choices = new ArrayList<>();
+	private int questionId;                            // 質問ID
+	private String questionText;                       // 質問内容
+	private List<Choice> choices = new ArrayList<>();  // 選択肢一覧（各問4択）
 
 	public Question() {}
 
