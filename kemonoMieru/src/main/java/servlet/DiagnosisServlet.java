@@ -88,7 +88,7 @@ public class DiagnosisServlet extends HttpServlet {
 		int animalId = dao.findAnimalIdByTotalScore(totalScore);
 		if (animalId <= 0) {
 			request.setAttribute("errorMessage", "診断結果の判定処理に失敗しました。時間をおいて再度お試しください。");
-			request.getRequestDispatcher("/question.jsp").forward(request, response);
+			request.getRequestDispatcher("/QuestionServlet").forward(request, response);
 			return;
 		}
 
@@ -100,7 +100,7 @@ public class DiagnosisServlet extends HttpServlet {
 		long diagnosisId = dao.insertDiagnosis(diagnosis);
 		if (diagnosisId <= 0L) {
 			request.setAttribute("errorMessage", "診断結果の保存に失敗しました。時間をおいて再度お試しください。");
-			request.getRequestDispatcher("/question.jsp").forward(request, response);
+			request.getRequestDispatcher("/QuestionServlet").forward(request, response);
 			return;
 		}
 
