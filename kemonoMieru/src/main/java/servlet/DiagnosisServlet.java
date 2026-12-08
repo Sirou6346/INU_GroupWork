@@ -16,31 +16,15 @@ import model.Diagnosis;
 public class DiagnosisServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	public DiagnosisServlet() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		HttpSession session = request.getSession(false);
-		if (session == null || session.getAttribute("USER_ID") == null) {
-			response.sendRedirect(request.getContextPath() + "/login.jsp");
-			return;
-		}
-		response.sendRedirect(request.getContextPath() + "/QuestionServlet");
-	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
-		response.setContentType("text/html; charset=UTF-8");
 
 		// 1. セッション確認
 		HttpSession session = request.getSession(false);
 		Object userIdObj = (session != null) ? session.getAttribute("USER_ID") : null;
 		if (userIdObj == null) {
-			response.sendRedirect(request.getContextPath() + "/login.jsp");
+			response.sendRedirect(request.getContextPath() + "/LoginServlet");
 			return;
 		}
 
@@ -51,12 +35,12 @@ public class DiagnosisServlet extends HttpServlet {
 			try {
 				userId = Integer.parseInt(userIdObj.toString());
 			} catch (NumberFormatException e) {
-				response.sendRedirect(request.getContextPath() + "/login.jsp");
+				response.sendRedirect(request.getContextPath() + "/LoginServlet");
 				return;
 			}
 		}
 
-		// 2. 回答パラメータの取得・入力チェック
+		// 2. パラメータから選択肢３つを取得・入力チェック
 		String answer1 = request.getParameter("answer1");
 		String answer2 = request.getParameter("answer2");
 		String answer3 = request.getParameter("answer3");
