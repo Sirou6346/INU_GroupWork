@@ -52,7 +52,7 @@ public class LoginServlet extends HttpServlet {
 		}else {
 			//　パスワードが違ったらログイン画面に戻る
 			request.setAttribute("errmsg", "パスワードが一致しません");
-			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/login.jsp");
+			RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");
 			dispatcher.forward(request, response);
 		}
 		
