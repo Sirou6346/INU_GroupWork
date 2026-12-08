@@ -32,21 +32,32 @@ public class LoginServlet extends HttpServlet {
 		String name = request.getParameter("name");
 		String pass = request.getParameter("pass");
 		
-		//　Userインスタンスにユーザー名、パスワードを渡す
-		User user = new User(name, pass);
+		
+		
+		// 名前が未入力の場合はエラーメッセージを出して /login.jsp へ戻す
+		if (name == null || name.isBlank()) {
+			request.setAttribute("errormsg", "ログインIDが入力されていません");
+			RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");
+			dispatcher.forward(request, response);
+			return;
+		}
+		
 		
 		//　パスワードが一致してるかの確認
 		if ("1234".equals(pass)) {
+			
+			//　Userインスタンスにユーザー名、パスワードを渡す
+			User user = new User(name, pass);
+			
+			//　データベースにログインIDを保存する
+			UserDAO dao = new UserDAO();
+			dao.insert(user);
+			
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
 			
-			//　データベースにユーザー名を保存する
-			UserDAO dao = new UserDAO();
-			dao.insert(user);
-
 			//　トップ画面へフォワード
-			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/top.jsp");
-
+			RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/top.jsp");
 			dispatcher.forward(request, response);
 			
 		}else {
