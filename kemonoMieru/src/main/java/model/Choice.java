@@ -5,7 +5,7 @@ import java.io.Serializable;
 public class Choice implements Serializable {
 	private int choiceId;      // 選択肢ID
 	private int questionId;    // 質問ID
-	private String choiceCode; // 選択肢コード（A～D）
+	private String choiceCode; // 選択肢コード（A～D）選択されたA～Dがanswer1,2,3に振り分けられる
 	private String choiceText; // 選択肢テキスト
 	private int score;         // 配点
 
