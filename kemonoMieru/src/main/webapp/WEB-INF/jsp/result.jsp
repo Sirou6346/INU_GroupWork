@@ -66,7 +66,7 @@
 
 				<!-- 割合グラフ（今日の全員分の統計を動的表示） -->
 				<div class="statistics-area">
-					<p class="sub-heading">── 本日の診断結果の割合 ──</p>
+					<p class="sub-heading">── 診断結果の割合 ──</p>
 					<div class="chart-wrapper">
 						<!-- Javaで作った conic-gradient を style に適用 -->
 						<div class="chart" style="background: ${chartGradient};"></div>
