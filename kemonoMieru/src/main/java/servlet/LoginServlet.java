@@ -43,14 +43,10 @@ public class LoginServlet extends HttpServlet {
 			//　データベースにユーザー名を保存する
 			UserDAO dao = new UserDAO();
 			dao.insert(user);
-			
-<<<<<<< HEAD
+
 			//　トップ画面へフォワード
-			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/Top.jsp");
-=======
-			//　⑧トップ画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/top.jsp");
->>>>>>> branch 'main' of https://github.com/Okada0102/KEMONOMIERU.git
+
 			dispatcher.forward(request, response);
 			
 		}else {
