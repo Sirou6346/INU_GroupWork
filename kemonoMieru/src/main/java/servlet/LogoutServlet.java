@@ -20,7 +20,7 @@ public class LogoutServlet extends HttpServlet {
 		session.invalidate();
 		
 		//ログイン画面にフォワード
-		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/login.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");
 		dispatcher.forward(request, response);
 	}
 
