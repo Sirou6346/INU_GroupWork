@@ -6,6 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <title>今日の動物タイトル診断 </title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 	<h1>今日の動物タイトル診断</h1>
