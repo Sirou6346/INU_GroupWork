@@ -14,7 +14,7 @@ public class UserDAO {
 	private final String DB_USER = "keg_user";
 	private final String DB_PASS = "keg_pass";
 	
-	//　⑦データベースにユーザー名を追加する
+	//　データベースにユーザー名を追加する
 	public void insert(User user) {
 		try {
 	        Class.forName("com.mysql.cj.jdbc.Driver");
