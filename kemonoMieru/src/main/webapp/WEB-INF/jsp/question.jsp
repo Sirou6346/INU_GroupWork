@@ -5,8 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>ケモノミエール｜質問画面</title>
-<%-- チームのCSSファイルが決まったら、下のコメントを外してパスを合わせる --%>
-<%-- <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"> --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
   <main class="question-container">
