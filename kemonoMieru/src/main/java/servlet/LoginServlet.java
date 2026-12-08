@@ -32,8 +32,6 @@ public class LoginServlet extends HttpServlet {
 		String name = request.getParameter("name");
 		String pass = request.getParameter("pass");
 		
-		
-		
 		// 名前が未入力の場合はエラーメッセージを出して /login.jsp へ戻す
 		if (name == null || name.isBlank()) {
 			request.setAttribute("errormsg", "ログインIDが入力されていません");
@@ -55,6 +53,7 @@ public class LoginServlet extends HttpServlet {
 			
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
+			session.setAttribute("User_Id", user.getUserId());
 			
 			//　トップ画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/top.jsp");
