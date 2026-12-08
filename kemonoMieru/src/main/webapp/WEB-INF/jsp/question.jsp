@@ -5,8 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>ケモノミエール｜質問画面</title>
-<%-- チームのCSSファイルが決まったら、下のコメントを外してパスを合わせる --%>
-<%-- <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"> --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
   <main class="question-container">
@@ -25,7 +24,7 @@
           <c:forEach var="q" items="${questionList}" varStatus="status">
             <div class="question-box">
               <div class="question-title">
-                Q<c:out value="${status.count}" />. <c:out value="${q.questionText}" />
+                <c:out value="${q.questionText}" />
               </div>
               <div class="choice-list">
                 <c:forEach var="c" items="${q.choices}">

@@ -14,7 +14,7 @@ public class ChoiceDAO {
 	// チームのDB環境に合わせて書き換え
 	private static final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
 	private static final String DB_USER = "keg_user";
-	private static final String DB_PASS = "keg_password";
+	private static final String DB_PASS = "keg_pass";
 
 	public List<Choice> findByQuestionId(int questionId) {
 		List<Choice> choiceList = new ArrayList<>();
