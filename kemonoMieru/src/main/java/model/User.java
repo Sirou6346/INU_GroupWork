@@ -6,6 +6,7 @@ public class User implements Serializable{
 
 	private String name;
 	private String pass;
+	private int userId;
 	
 	public User() {}
 	public User(String name, String pass) {
@@ -18,5 +19,9 @@ public class User implements Serializable{
 	
 	public String getPass() { return pass;}
 	public void setPass(String pass) { this.pass = pass;}
+	
+	public int getUserId() { return userId;}
+	public void setUserId(int userId) { this.userId = userId;}
+	
 }
 
