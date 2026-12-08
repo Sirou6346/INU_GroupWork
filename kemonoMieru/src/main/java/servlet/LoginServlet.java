@@ -49,7 +49,7 @@ public class LoginServlet extends HttpServlet {
 			
 			//　データベースにログインIDを保存する
 			UserDAO dao = new UserDAO();
-			dao.insert(user);
+			dao.findOrInsert(user);
 			
 			HttpSession session = request.getSession();
 			session.setAttribute("user", user);
