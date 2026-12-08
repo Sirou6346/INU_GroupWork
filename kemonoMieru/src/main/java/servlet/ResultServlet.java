@@ -13,10 +13,12 @@ import jakarta.servlet.http.HttpSession;
 
 import dao.AnimalDAO;
 import dao.ChoiceDAO;
+import dao.DiagnosisDAO;
 import dao.QuestionDAO;
 import model.Animal;
 import model.Choice;
 import model.Question;
+import model.User;
 
 
 @WebServlet("/ResultServlet")
@@ -36,17 +38,26 @@ public class ResultServlet extends HttpServlet {
 		String answer1 = request.getParameter("answer1");
 		String answer2 = request.getParameter("answer2");
 		String answer3 = request.getParameter("answer3");
-		
+						
 		//　セッションスコープからユーザー情報を取得
-		HttpSession session = request.getSession();
-		//session.setAttribute("user", user);
-		
+		HttpSession session = request.getSession(false);
+		User user = null;
+		if (session != null) {
+			user = (User) session.getAttribute("user");
+		}
+
+		// ログインしていなければログイン画面へ戻す
+		if (user == null) {
+			response.sendRedirect(request.getContextPath() + "/LoginServlet");
+			return;
+		}
+						
 		//　選択肢をリストにいれる
 		List<String> answerList = new ArrayList<>();
 		answerList.add(answer1);
 		answerList.add(answer2);
 		answerList.add(answer3);
-		
+					
 		//　DBから質問一覧と選択肢を取得し、各問の点数と合計点を計算
 		QuestionDAO questionDAO = new QuestionDAO();
 		ChoiceDAO choiceDAO = new ChoiceDAO();
@@ -86,16 +97,30 @@ public class ResultServlet extends HttpServlet {
 		}
 
 		//　合計点と一致する動物の情報を取得
-		AnimalDAO animalDAO = new AnimalDAO();
-		Animal resultAnimal = animalDAO.findByTotalScore(totalScore);
+		AnimalDAO animaldao = new AnimalDAO();
+		Animal resultAnimal = animaldao.findByTotalScore(totalScore);
 
-		//　DIAGNOSIS テーブルへの保存（DiagnosisDAO）と履歴・集計の取得を行う
+		//　今回の結果をjspで呼び出せるようにリクエストスコープに保存する
 		request.setAttribute("resultAnimal", resultAnimal);
 		request.setAttribute("totalScore", totalScore);
 
+		
+		//　過去の結果履歴をDiagnosisDAOから取得してリクエストに保存する
+		DiagnosisDAO diagnosisdao = new DiagnosisDAO();
+//		List<Diagnosis> historyList = diagnosisdao.findByUserId(user.getUserId());
+		/*DiagnosisDAOのfindByUserIdでDBから過去の記録取得する*/
+		
+//		request.setAttribute("historyList", historyList);
+		
+		//　全体の統計結果をDiagnosisDAOから取得してリクエストに保存する
+//		Map<String, Integer> animalStats = diagnosisdao.countByAnimal();
+		/*countByAnimalで集計した、動物毎の件数(例：ラッコ＝２)を取得する*/
+		
+//		request.setAttribute("animalStats", animalStats);
+		/*animalStatsには全体の統計が入る*/
+		
 		//　結果画面へフォワード
 		request.getRequestDispatcher("/WEB-INF/jsp/result.jsp").forward(request, response);
-	}
-		
+	}	
 }
 
