@@ -3,6 +3,7 @@ package servlet;
 import java.io.IOException;
 import java.util.List;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -72,7 +73,8 @@ public class ResultServlet extends HttpServlet {
 		/*animalStatsには全体の統計が入る*/
 				
 		//　結果画面へフォワード
-		request.getRequestDispatcher("/WEB-INF/jsp/result.jsp").forward(request, response);
+		RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/result.jsp");
+	    dispatcher.forward(request, response);
 		}
 	
 		/*protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
