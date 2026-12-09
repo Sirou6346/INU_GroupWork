@@ -70,12 +70,12 @@
 				</div>
 
 				<div class="history-area">
-					<h3 class="history-title">── 過去の診断結果 ──</h3>
+					<h3 class="history-title">── 診断結果一覧 ──</h3>
 					<div class="history-list">
 
-	<%-- サーブレットから渡された履歴リストの中身を1件ずつ取り出す
+						<%-- サーブレットから渡された履歴リストの中身を1件ずつ取り出す
      historyに入れ、件数分だけ <div class="history-item">🐾 ...</div> を自動で繰り返し作る--%>
-						<c:forEach var="history" items="${historyList}" begin="0" end="2">
+						<c:forEach var="history" items="${historyList}" begin="0" end="5">
 							<div class="history-item">
 								🐾
 								<c:out value="${history.animalName}" />
@@ -97,45 +97,74 @@
 					</h2>
 				</div>
 
-				<p class="sub-heading">── あなたの性格 ──</p>
-				<p class="animal-feature">
+				<p class="sub-heading">── 今日の運勢・特徴 ──</p>
+				<p class="animal-feature" style="color: #fff8e7;">
 					<c:out value="${resultDiagnosis.description}" />
+					<br> <span style="color: #e6d4ff;; font-size: 17px;"> <c:choose>
+							<c:when test="${resultDiagnosis.animalName == 'クマムシ'}"><strong style="color: #e6cf9c;">【特徴】</strong>無理な背伸びをせず、肩の力を抜いて自分のペースを守れる静かなサバイバー気質。
+                             頑張りすぎたあとはしっかり休んでじっくりエネルギーを蓄えるのが得意。芯が強く寝れば大抵のことは何とかなるタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'ウーパールーパー'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。
+                             急かされるより自分のリズムで動くときに本来の魅力が発揮される。予想外の出来事に強い、マイペースで穏やかなタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'ホシバナモグラ'}"><strong style="color: #e6cf9c;">【特徴】</strong>繊細な感覚で物事の本質や小さな変化に気づける、職人気質の探求者。
+                             にぎやかな場所より落ち着いた環境でこそ集中力を発揮し、一つのことを深く掘り下げるのが得意なタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'フクロモモンガ'}"><strong style="color: #e6cf9c;">【特徴】</strong>相手の気配や気持ちの変化にすぐ気づき、自然に寄り添える思いやり派。
+                             周囲との調和を大切にでき、誰かと息を合わせて支え合う場面で力を発揮し、気づいたら誰かの支えになっているタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'パンダ'}"><strong style="color: #e6cf9c;">【特徴】</strong>細かいことにこだわりすぎず、大きな安心感で場を和ませる癒やし系。
+                             素直で、自分の「心地いい」や「好き」を大切にできる、おおらかで自然体な魅力の持ち主。一緒にいる人をリラックスさせるタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'ラッコ'}"><strong style="color: #e6cf9c;">【特徴】</strong>楽しい気持ちやワクワクを周囲へ広げるのが得意な、無邪気で愛され上手なムードメーカー。
+                             人と関わることでエネルギーが湧きやすく、その場をぱっと明るくする社交性を持っていて、周囲を笑顔にするタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'オオカミ'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲の空気を読みつつも、肝心なところでは自分の判断軸をぶらさない芯のある現実派。
+                             人の意見に流されず自分の考えを信じて進める頼もしさを持ちながら、一度懐に入れた相手には情に厚い一面もあるタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'ミヤマオウム'}"><strong style="color: #e6cf9c;">【特徴】</strong>未知の領域にも臆せず飛び込める、高い知性と行動力をあわせ持つチャレンジャー。
+                             やってみなければわからない面白さにワクワクできる人で、変化や新しい刺激を前向きに楽しめる、エネルギッシュなタイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'マーゲイ'}"><strong style="color: #e6cf9c;">【特徴】</strong>気になったものにはすっと近づき、自分の目で確かめたくなる身軽なハンター気質。
+                             好奇心旺盛で、決まりきった枠よりも「面白そう！」という直感を原動力に動ける柔軟な探検家。思い立ったらすぐ動ける行動派タイプ。</c:when>
+							<c:when test="${resultDiagnosis.animalName == 'テングザル'}"><strong style="color: #e6cf9c;">【特徴】</strong>枠にとらわれない自由な視点と、光るユーモアセンスを秘めた個性派。
+                             人とは少し違う切り口やユニークな発想を自然に形にできる、独自のセンスを持っているアーティストタイプ。</c:when>
+						</c:choose>
+					</span>
 				</p>
 
 				<!-- 割合グラフ（animalStats の上位3種＋その他を自動表示） -->
 				<div class="statistics-area">
-					<p class="sub-heading">── 診断結果の割合 ──</p>
+					<p class="sub-heading">── 召喚されたケモノたち ──</p>
 					<div class="chart-wrapper">
-						<c:set var="p0" value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
-						<c:set var="p1" value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
-						<c:set var="p2" value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
+						<c:set var="p0"
+							value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
+						<c:set var="p1"
+							value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
+						<c:set var="p2"
+							value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
+						<c:set var="p3"
+							value="${not empty animalStats[3] ? animalStats[3].percentage : 0}" />
 						<c:set var="e1" value="${p0}" />
 						<c:set var="e2" value="${p0 + p1}" />
 						<c:set var="e3" value="${p0 + p1 + p2}" />
+						<c:set var="e4" value="${p0 + p1 + p2 + p3}" />
 
-						<div class="chart" style="background: conic-gradient(#8b4bc1 0% ${e1}%, #aa78d4 ${e1}% ${e2}%, #c99be8 ${e2}% ${e3}%, #e0c9f0 ${e3}% 100%);"></div>
+						<div class="chart"
+							style="background: conic-gradient(#7d3cb5 0% ${e1}%, #9b60cc ${e1}% ${e2}%, #b985e0 ${e2}% ${e3}%, #d5b2ef ${e3}% ${e4}%, #efe3f7 ${e4}% 100%);"></div>
 
 						<ul class="chart-legend">
-							<li>
-								<span class="legend-label"><span class="legend-dot" style="background: #8b4bc1;"></span>
-								<c:out value="${animalStats[0].animalName}" /></span>
-								<span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
-							</li>
-							<li>
-								<span class="legend-label"><span class="legend-dot" style="background: #aa78d4;"></span>
-								<c:out value="${animalStats[1].animalName}" /></span>
-								<span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
-							</li>
-							<li>
-								<span class="legend-label"><span class="legend-dot" style="background: #c99be8;"></span>
-								<c:out value="${animalStats[2].animalName}" /></span>
-								<span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
-							</li>
-							<li>
-								<span class="legend-label"><span class="legend-dot" style="background: #e0c9f0;"></span>
-								その他</span>
-								<span><fmt:formatNumber value="${100 - e3 > 0 ? 100 - e3 : 0}" maxFractionDigits="0" />%</span>
-							</li>
+							<li><span class="legend-label"><span
+									class="legend-dot" style="background: #7d3cb5;"></span> <c:out
+										value="${animalStats[0].animalName}" /></span><span><fmt:formatNumber
+										value="${p0}" maxFractionDigits="0" />%</span></li>
+							<li><span class="legend-label"><span
+									class="legend-dot" style="background: #9b60cc;"></span> <c:out
+										value="${animalStats[1].animalName}" /></span><span><fmt:formatNumber
+										value="${p1}" maxFractionDigits="0" />%</span></li>
+							<li><span class="legend-label"><span
+									class="legend-dot" style="background: #b985e0;"></span> <c:out
+										value="${animalStats[2].animalName}" /></span><span><fmt:formatNumber
+										value="${p2}" maxFractionDigits="0" />%</span></li>
+							<li><span class="legend-label"><span
+									class="legend-dot" style="background: #d5b2ef;"></span> <c:out
+										value="${animalStats[3].animalName}" /></span><span><fmt:formatNumber
+										value="${p3}" maxFractionDigits="0" />%</span></li>
+							<li><span class="legend-label"><span
+									class="legend-dot" style="background: #efe3f7;"></span>その他</span><span><fmt:formatNumber
+										value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span></li>
 						</ul>
 					</div>
 				</div>
