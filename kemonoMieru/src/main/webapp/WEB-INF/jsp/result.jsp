@@ -64,23 +64,23 @@
 					<br> <span style="color: #e6d4ff;; font-size: 17px;"> <c:choose>
 							<c:when test="${resultDiagnosis.animalName == 'クマムシ'}"><strong style="color: #e6cf9c;">【特徴】</strong>無理な背伸びをせず、肩の力を抜いて自分のペースを守れる静かなサバイバー気質。
                              頑張りすぎたあとはしっかり休んでじっくりエネルギーを蓄えるのが得意。芯が強く寝れば大抵のことは何とかなるタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'ウーパールーパー'}">【特徴】周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。
+							<c:when test="${resultDiagnosis.animalName == 'ウーパールーパー'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。
                              急かされるより自分のリズムで動くときに本来の魅力が発揮される。予想外の出来事に強い、マイペースで穏やかなタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'ホシバナモグラ'}">【特徴】繊細な感覚で物事の本質や小さな変化に気づける、職人気質の探求者。
+							<c:when test="${resultDiagnosis.animalName == 'ホシバナモグラ'}"><strong style="color: #e6cf9c;">【特徴】</strong>繊細な感覚で物事の本質や小さな変化に気づける、職人気質の探求者。
                              にぎやかな場所より落ち着いた環境でこそ集中力を発揮し、一つのことを深く掘り下げるのが得意なタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'フクロモモンガ'}">【特徴】相手の気配や気持ちの変化にすぐ気づき、自然に寄り添える思いやり派。
+							<c:when test="${resultDiagnosis.animalName == 'フクロモモンガ'}"><strong style="color: #e6cf9c;">【特徴】</strong>相手の気配や気持ちの変化にすぐ気づき、自然に寄り添える思いやり派。
                              周囲との調和を大切にでき、誰かと息を合わせて支え合う場面で力を発揮し、気づいたら誰かの支えになっているタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'パンダ'}">【特徴】細かいことにこだわりすぎず、大きな安心感で場を和ませる癒やし系。
+							<c:when test="${resultDiagnosis.animalName == 'パンダ'}"><strong style="color: #e6cf9c;">【特徴】</strong>細かいことにこだわりすぎず、大きな安心感で場を和ませる癒やし系。
                              素直で、自分の「心地いい」や「好き」を大切にできる、おおらかで自然体な魅力の持ち主。一緒にいる人をリラックスさせるタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'ラッコ'}">【特徴】楽しい気持ちやワクワクを周囲へ広げるのが得意な、無邪気で愛され上手なムードメーカー。
+							<c:when test="${resultDiagnosis.animalName == 'ラッコ'}"><strong style="color: #e6cf9c;">【特徴】</strong>楽しい気持ちやワクワクを周囲へ広げるのが得意な、無邪気で愛され上手なムードメーカー。
                              人と関わることでエネルギーが湧きやすく、その場をぱっと明るくする社交性を持っていて、周囲を笑顔にするタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'オオカミ'}">【特徴】周囲の空気を読みつつも、肝心なところでは自分の判断軸をぶらさない芯のある現実派。
+							<c:when test="${resultDiagnosis.animalName == 'オオカミ'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲の空気を読みつつも、肝心なところでは自分の判断軸をぶらさない芯のある現実派。
                              人の意見に流されず自分の考えを信じて進める頼もしさを持ちながら、一度懐に入れた相手には情に厚い一面もあるタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'ミヤマオウム'}">【特徴】未知の領域にも臆せず飛び込める、高い知性と行動力をあわせ持つチャレンジャー。
+							<c:when test="${resultDiagnosis.animalName == 'ミヤマオウム'}"><strong style="color: #e6cf9c;">【特徴】</strong>未知の領域にも臆せず飛び込める、高い知性と行動力をあわせ持つチャレンジャー。
                              やってみなければわからない面白さにワクワクできる人で、変化や新しい刺激を前向きに楽しめる、エネルギッシュなタイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'マーゲイ'}">【特徴】気になったものにはすっと近づき、自分の目で確かめたくなる身軽なハンター気質。
+							<c:when test="${resultDiagnosis.animalName == 'マーゲイ'}"><strong style="color: #e6cf9c;">【特徴】</strong>気になったものにはすっと近づき、自分の目で確かめたくなる身軽なハンター気質。
                              好奇心旺盛で、決まりきった枠よりも「面白そう！」という直感を原動力に動ける柔軟な探検家。思い立ったらすぐ動ける行動派タイプ。</c:when>
-							<c:when test="${resultDiagnosis.animalName == 'テングザル'}">【特徴】枠にとらわれない自由な視点と、光るユーモアセンスを秘めた個性派。
+							<c:when test="${resultDiagnosis.animalName == 'テングザル'}"><strong style="color: #e6cf9c;">【特徴】</strong>枠にとらわれない自由な視点と、光るユーモアセンスを秘めた個性派。
                              人とは少し違う切り口やユニークな発想を自然に形にできる、独自のセンスを持っているアーティストタイプ。</c:when>
 						</c:choose>
 					</span>
