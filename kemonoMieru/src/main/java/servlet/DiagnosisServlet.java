@@ -20,20 +20,22 @@ public class DiagnosisServlet extends HttpServlet {
 			throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 
-		// 1. セッション確認
+		// 1. セッション確認（LoginServlet / QuestionServlet と同じく "user" を基準にする）
 		HttpSession session = request.getSession(false);
-		Object userIdObj = (session != null) ? session.getAttribute("USER_ID") : null;
-		if (userIdObj == null) {
+		Object userObj = (session != null) ? session.getAttribute("user") : null;
+		if (userObj == null) {
 			response.sendRedirect(request.getContextPath() + "/LoginServlet");
 			return;
 		}
 
 		int userId;
-		if (userIdObj instanceof Integer) {
-			userId = (Integer) userIdObj;
+		if (userObj instanceof model.User) {
+			userId = ((model.User) userObj).getUserId(); // UserクラスのID取得メソッド名に合わせる
+		} else if (userObj instanceof Integer) {
+			userId = (Integer) userObj;
 		} else {
 			try {
-				userId = Integer.parseInt(userIdObj.toString());
+						userId = Integer.parseInt(userObj.toString());
 			} catch (NumberFormatException e) {
 				response.sendRedirect(request.getContextPath() + "/LoginServlet");
 				return;
