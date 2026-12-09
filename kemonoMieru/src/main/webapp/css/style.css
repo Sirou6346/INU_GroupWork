@@ -81,7 +81,7 @@ body.result-body {
 .login-container {
     max-width: 480px;
     width: calc(100% - 32px);
-    margin: 0 auto;
+    margin: calc(50vh - 185px) auto 40px;
     padding: 24px 28px;
     background: rgba(15, 8, 29, 0.88);
     border: 2px solid #c5a15b;
@@ -374,7 +374,7 @@ body.result-body {
 .result-container {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 38px 45px 25px;
+    padding: 75px 45px 25px;
     background: transparent;
     border: none;
     box-shadow: none;
