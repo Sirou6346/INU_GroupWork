@@ -51,10 +51,10 @@ public class ResultServlet extends HttpServlet {
 		DiagnosisDAO diagnosisdao = new DiagnosisDAO();
 		
 		//　診断結果を取得
-		Diagnosis resultAnimal = diagnosisdao.findById(diaId);
+		Diagnosis resultDiagnosis = diagnosisdao.findById(diaId);
 
 		//　今回の結果をjspで呼び出せるようにリクエストスコープに保存する
-		request.setAttribute("resultAnimal", resultAnimal);
+		request.setAttribute("resultDiagnosis", resultDiagnosis);
 
 				
 		//　過去の結果履歴をDiagnosisDAOから取得してリクエストに保存する
