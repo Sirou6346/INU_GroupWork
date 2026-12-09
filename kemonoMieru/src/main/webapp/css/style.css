@@ -595,6 +595,369 @@ body.result-body {
     border-color: #f5d99b;
 }
 
+/*前田追記中*/
+
+
+/*前田追記中*/
+
+/* =================================
+   タロットカード演出（自動再生・滑らか縮小＆全体ぼかし光）
+================================= */
+
+.gacha-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle,
+      #512078 0%,
+      #1b092b 60%,
+      #080311 100%);
+
+  animation: stageFadeOut 4.5s ease-out forwards;
+}
+
+/* カードの遠近感 */
+.gacha-3d-scene {
+  width: 240px;
+  height: 360px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* カード本体（縦軸3D回転しながら時間をかけてゆっくり小さく消える） */
+.flipping-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  animation: cardFlipSpinShrink 2.6s ease-in-out forwards;
+}
+
+/* 表裏共通 */
+.card-face {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 10px;
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  background:
+    radial-gradient(circle,
+      #60258b,
+      #241037 65%,
+      #10051c);
+
+  box-shadow:
+    0 0 15px #e0bd75,
+    0 0 35px #a45cdd,
+    inset 0 0 20px #e5c27b55;
+}
+
+/* 金枠 */
+.gold-frame {
+  position: absolute;
+  inset: 9px;
+
+  border: 2px solid #d9b66a;
+  border-radius: 6px;
+
+  box-shadow:
+    inset 0 0 15px #d9ad6255;
+}
+
+.gold-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #c7a15c;
+}
+
+.gold-frame::after {
+  content: "☽ ✧ ☼ ✧ ☾";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+
+  color: #f2d68e;
+  letter-spacing: 5px;
+}
+
+/* 四隅 */
+.corner-star {
+  position: absolute;
+  z-index: 3;
+
+  color: #f3d38a;
+  font-size: 25px;
+
+  text-shadow: 0 0 10px #f6d78b;
+}
+
+.top-left {
+  top: 10px;
+  left: 8px;
+}
+
+.top-right {
+  top: 10px;
+  right: 8px;
+}
+
+.bottom-left {
+  bottom: 10px;
+  left: 8px;
+}
+
+.bottom-right {
+  bottom: 10px;
+  right: 8px;
+}
+
+/* 魔法陣 */
+.celestial-circle {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid #e6c77e;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 15px #bb70ed,
+    inset 0 0 15px #bb70ed;
+}
+
+.celestial-circle::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #e6c77e;
+  border-radius: 50%;
+}
+
+.celestial-circle::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px dashed #e6bdfd;
+  border-radius: 50%;
+}
+
+/* 三角形の目 */
+.triangle-eye {
+  position: absolute;
+  z-index: 2;
+
+  width: 100px;
+  height: 90px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 3px solid #e9ca7e;
+
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+
+  filter: drop-shadow(0 0 12px #e0aaff);
+}
+
+.eye-pupil {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+
+  width: 28px;
+  height: 28px;
+
+  transform: translate(-50%, -50%);
+
+  border: 3px solid #f6dc99;
+  border-radius: 50%;
+
+  background: #8b4bc1;
+  box-shadow: 0 0 15px #fff;
+}
+
+/* 表面（180度回転・動物なし） */
+.card-front {
+  transform: rotateY(180deg);
+}
+
+.front-emblem {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+}
+
+.front-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 42px;
+  color: #f6dc99;
+  text-shadow: 0 0 16px #e0aaff;
+}
+
+.front-label {
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+  text-align: center;
+  color: #e8c879;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-family: serif;
+}
+
+/* カードが消えた瞬間に画面全体へふんわりぼやけて広がる光 */
+.gacha-burst {
+  position: fixed;
+  inset: -25%;
+  width: auto;
+  height: auto;
+
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 250, 224, 0.88) 0%,
+    rgba(232, 198, 255, 0.65) 36%,
+    rgba(165, 105, 225, 0.38) 68%,
+    rgba(110, 75, 165, 0.16) 100%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: lightBurst 1.85s ease-out 2.6s forwards;
+}
+
+/* メッセージ */
+.gacha-message {
+  margin-top: 30px;
+  color: #f0d18d;
+
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #c78cff;
+
+  animation: messageGlow 1.5s infinite alternate;
+}
+
+/* 縦回転しながら時間をかけてゆっくり縮小・消滅 */
+@keyframes cardFlipSpinShrink {
+  0% {
+    transform: translateZ(0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: translateZ(0) rotateY(540deg) scale(0.92);
+    opacity: 1;
+  }
+  60% {
+    transform: translateZ(0) rotateY(1080deg) scale(0.76);
+    opacity: 0.98;
+  }
+  85% {
+    transform: translateZ(0) rotateY(1530deg) scale(0.42);
+    opacity: 0.85;
+  }
+  97% {
+    transform: translateZ(0) rotateY(1760deg) scale(0.12);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateZ(0) rotateY(1800deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* 画面全体がふんわり光って晴れる */
+@keyframes lightBurst {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) scale(0.82);
+  }
+  25% {
+    opacity: 0.92;
+    transform: translateZ(0) scale(1.0);
+  }
+  68% {
+    opacity: 0.62;
+    transform: translateZ(0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(0) scale(1.12);
+  }
+}
+
+@keyframes stageFadeOut {
+  0%, 74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 光が広がったあとに結果画面を出す */
+body.result-body .result-container {
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: resultReveal 1.0s ease-out 3.1s forwards;
+}
+
+@keyframes resultReveal {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0) translateY(0);
+  }
+}
+
+@keyframes messageGlow {
+  from {
+    opacity: .6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .gacha-3d-scene {
+    width: 210px;
+    height: 315px;
+  }
+}
+
+
 /* =========================================
    5. スマホ・狭幅画面表示対応（全画面共通）
       ウィンドウを狭くしたときの崩れ防止を残したい場合※要相談
