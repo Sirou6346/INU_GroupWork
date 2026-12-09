@@ -6,8 +6,6 @@
 <head>
 <meta charset="UTF-8">
 
-<!-- レスポンシブ対応を有効にする設定(画面の横幅が狭い端末で見たときに文字が小さくなりすぎない) -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ケモノミエール - 診断結果</title>
 
 <link rel="stylesheet"
