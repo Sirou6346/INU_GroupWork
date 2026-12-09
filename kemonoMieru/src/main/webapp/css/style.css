@@ -36,30 +36,67 @@ body.result-body {
 /* =========================================
    1. ログイン画面 (login.jsp)
 ========================================= */
+
+.login-title {
+    color: #fff2cf;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin: 0 0 4px;
+    text-shadow:
+        0 0 10px rgba(245, 217, 155, 0.8),
+        0 0 22px #a66bd1;
+}
+
+.title-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 6px auto 8px;
+    color: #c5a15b;
+    font-size: 13px;
+}
+
+.title-divider::before,
+.title-divider::after {
+    content: "";
+    flex: 1;
+    max-width: 110px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c5a15b, transparent);
+}
+
+/* ログイン枠をじんわり浮かび上がらせるアニメーション */
+@keyframes loginFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .login-container {
-    max-width: 500px;
-    margin: 60px auto;
-    padding: 35px 30px;
+    max-width: 480px;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    padding: 24px 28px;
     background: rgba(15, 8, 29, 0.88);
     border: 2px solid #c5a15b;
     border-radius: 12px;
     box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
     text-align: center;
-}
-
-.login-title {
-    color: #f5d99b;
-    font-size: 34px;
-    letter-spacing: 6px;
-    margin: 0 0 8px;
-    text-shadow: 0 0 12px #a66bd1;
+	opacity: 0;
+	animation: loginFadeIn 1.4s ease-out 0.6s forwards;
 }
 
 .login-subtitle {
     color: #d8be85;
     font-size: 15px;
     letter-spacing: 2px;
-    margin: 0 0 30px;
+    margin: 0 0 16px;
 }
 
 .login-form {
@@ -67,19 +104,19 @@ body.result-body {
 }
 
 .login-group {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .login-group label {
     display: block;
     color: #f5d99b;
     font-size: 15px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .login-input {
     width: 100%;
-    padding: 12px;
+    padding: 9px 12px;
     box-sizing: border-box;
     background: rgba(40, 22, 60, 0.8);
     border: 1px solid #b99a65;
@@ -103,16 +140,17 @@ body.result-body {
     border-radius: 6px;
     font-size: 14px;
     text-align: center;
-    margin-bottom: 20px;
+	padding: 8px 10px;
+    margin-bottom: 12px;
 }
 
 .login-button-area {
     text-align: center;
-    margin-top: 25px;
+    margin-top: 16px;
 }
 
 .login-button {
-    padding: 13px 40px;
+    padding: 10px 36px;
     background: #211331;
     color: #f5d99b;
     border: 2px solid #c5a15b;

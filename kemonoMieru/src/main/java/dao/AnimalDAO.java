@@ -14,7 +14,7 @@ public class AnimalDAO {
 	// チームのDB環境に合わせて統一
 	private static final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
 	private static final String DB_USER = "keg_user";
-	private static final String DB_PASS = "keg_password";
+	private static final String DB_PASS = "keg_pass";
 
 	// 合計点（3～12点）に一致する動物マスター情報を1件取得
 	public Animal findByTotalScore(int totalScore) {
