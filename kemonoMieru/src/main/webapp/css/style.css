@@ -489,6 +489,7 @@ body.result-body {
     border: 2px solid #c5a15b;
     border-radius: 30px;
     padding: 12px 24px;
+	margin-bottom: 12px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
 }
@@ -502,7 +503,7 @@ body.result-body {
 
 .animal-feature {
     text-align: center;
-    line-height: 2.0;
+    line-height: 3.0;
     font-size: 17px;
 	letter-spacing: 1.5px;
     color: #f5eeff;
