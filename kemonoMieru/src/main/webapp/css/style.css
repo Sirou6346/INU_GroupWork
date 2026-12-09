@@ -515,20 +515,20 @@ body.result-body {
     background: rgba(16, 9, 28, 0.85);
     border: 1.5px solid #c5a15b;
     border-radius: 10px;
-    padding: 16px 24px;
+    padding: 24px 32px;
 }
 
 .chart-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-    margin-top: 8px;
+    gap: 42px;
+    margin-top: 14px;
 }
 
 .chart {
-    width: 135px;
-    height: 135px;
+    width: 175px;
+    height: 175px;
     margin: 0;
     border-radius: 50%;
     background: conic-gradient(
@@ -545,8 +545,8 @@ body.result-body {
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 14px;
-    line-height: 2.0;
+    font-size: 15.5px;
+    line-height: 2.1;
     color: #f0e6ff;
 }
 
