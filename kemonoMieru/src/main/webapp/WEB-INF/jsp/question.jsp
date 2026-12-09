@@ -20,7 +20,7 @@
         <p class="empty-msg">現在表示できる質問がありません。</p>
       </c:when>
       <c:otherwise>
-        <form class="question-form" action="${pageContext.request.contextPath}/ResultServlet" method="post">
+        <form class="question-form" action="${pageContext.request.contextPath}/DiagnosisServlet" method="post">
           <c:forEach var="q" items="${questionList}" varStatus="status">
             <div class="question-box">
               <div class="question-title">
