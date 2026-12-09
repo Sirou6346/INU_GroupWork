@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt"%>
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -24,8 +25,8 @@
 			<div class="result-left">
 				<div class="animal-image-area">
 					<img
-						src="${pageContext.request.contextPath}/${resultAnimal.imagePath}"
-						alt="<c:out value='${resultAnimal.animalName}'/>"
+						src="${pageContext.request.contextPath}/${resultDiagnosis.imagePath}"
+						alt="<c:out value='${resultDiagnosis.animalName}'/>"
 						class="animal-image">
 				</div>
 
@@ -53,35 +54,49 @@
 				<p class="sub-heading">✦ あなたの中にいる動物は… ✦</p>
 				<div class="animal-name-box">
 					<h2 class="animal-name">
-						<c:out value="${resultAnimal.animalName}" />
+						<c:out value="${resultDiagnosis.animalName}" />
 					</h2>
 				</div>
 
 				<p class="sub-heading">── あなたの性格 ──</p>
 				<p class="animal-feature">
-					<c:out value="${resultAnimal.description}" />
+					<c:out value="${resultDiagnosis.description}" />
 				</p>
 
-				<!-- 割合グラフ（今日の全員分の統計を動的表示） -->
+				<!-- 割合グラフ（animalStats の上位3種＋その他を自動表示） -->
 				<div class="statistics-area">
 					<p class="sub-heading">── 診断結果の割合 ──</p>
 					<div class="chart-wrapper">
-						<!-- Javaで作った conic-gradient を style に適用 -->
-						<div class="chart" style="background: ${chartGradient};"></div>
+						<c:set var="p0" value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
+						<c:set var="p1" value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
+						<c:set var="p2" value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
+						<c:set var="e1" value="${p0}" />
+						<c:set var="e2" value="${p0 + p1}" />
+						<c:set var="e3" value="${p0 + p1 + p2}" />
+
+						<div class="chart" style="background: conic-gradient(#8b4bc1 0% ${e1}%, #aa78d4 ${e1}% ${e2}%, #c99be8 ${e2}% ${e3}%, #e0c9f0 ${e3}% 100%);"></div>
 
 						<ul class="chart-legend">
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #8b4bc1;"></span> <c:out
-										value="${statNames[0]}" /></span> <span>${statPercents[0]}%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #aa78d4;"></span> <c:out
-										value="${statNames[1]}" /></span> <span>${statPercents[1]}%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #c99be8;"></span> <c:out
-										value="${statNames[2]}" /></span> <span>${statPercents[2]}%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #e0c9f0;"></span> <c:out
-										value="${statNames[3]}" /></span> <span>${statPercents[3]}%</span></li>
+							<li>
+								<span class="legend-label"><span class="legend-dot" style="background: #8b4bc1;"></span>
+								<c:out value="${animalStats[0].animalName}" /></span>
+								<span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
+							</li>
+							<li>
+								<span class="legend-label"><span class="legend-dot" style="background: #aa78d4;"></span>
+								<c:out value="${animalStats[1].animalName}" /></span>
+								<span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
+							</li>
+							<li>
+								<span class="legend-label"><span class="legend-dot" style="background: #c99be8;"></span>
+								<c:out value="${animalStats[2].animalName}" /></span>
+								<span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
+							</li>
+							<li>
+								<span class="legend-label"><span class="legend-dot" style="background: #e0c9f0;"></span>
+								その他</span>
+								<span><fmt:formatNumber value="${100 - e3 > 0 ? 100 - e3 : 0}" maxFractionDigits="0" />%</span>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -89,7 +104,7 @@
 				<div class="button-area">
 					<a href="${pageContext.request.contextPath}/QuestionServlet"
 						class="result-button">↻ もう一度診断する</a> <a
-						href="${pageContext.request.contextPath}/top.jsp"
+						href="${pageContext.request.contextPath}/TopServlet"
 						class="result-button">⌂ トップへ</a>
 				</div>
 			</div>
