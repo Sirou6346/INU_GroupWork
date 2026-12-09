@@ -68,6 +68,9 @@ public class ResultServlet extends HttpServlet {
 		//　全体の統計結果をDiagnosisDAOから取得してリクエストに保存する
 		List<DiagnosisDAO.AnimalTrend> animalStats = diagnosisdao.findAllAnimalTrends();
 		/*findAllAnimalTrendsで集計した、動物毎の件数(例：ラッコ＝２)を取得する*/
+		
+		// 回数が多い順に並び替え
+		animalStats.sort((a, b) -> Integer.compare(b.getCount(), a.getCount()));
 				
 		request.setAttribute("animalStats", animalStats);
 		/*animalStatsには全体の統計が入る*/
