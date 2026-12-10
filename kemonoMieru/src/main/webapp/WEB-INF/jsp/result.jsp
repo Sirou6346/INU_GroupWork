@@ -16,6 +16,45 @@
 <!--  診断結果画面の背景設定(result-bg.pngを画面にぴったり表示するルール)を適用 -->
 <body class="result-body">
 
+	<!-- ガチャ演出：3Dカード回転＆光バースト -->
+	<div class="gacha-stage" aria-hidden="true">
+		<div class="gacha-3d-scene">
+			<div class="flipping-card">
+				<!-- 裏面：金枠フレーム ＋ 魔法陣 ＋ 三角形の目 -->
+				<div class="card-face card-back">
+					<div class="gold-frame">
+						<div class="corner-star top-left">✦</div>
+						<div class="corner-star top-right">✦</div>
+						<div class="corner-star bottom-left">✦</div>
+						<div class="corner-star bottom-right">✦</div>
+						<div class="celestial-circle">
+							<div class="triangle-eye">
+								<div class="eye-pupil"></div>
+							</div>
+							<div class="eye-rays"></div>
+						</div>
+					</div>
+				</div>
+
+				<!-- 表面：動物は出さず、同じ枠＆紋章デザイン -->
+				<div class="card-face card-front">
+					<div class="gold-frame front-sigil-frame">
+						<div class="corner-star top-left">✧</div>
+						<div class="corner-star top-right">✧</div>
+						<div class="corner-star bottom-left">✧</div>
+						<div class="corner-star bottom-right">✧</div>
+						<div class="front-emblem">
+							<div class="front-star">✦</div>
+							<div class="front-label">ARCANA</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 収束した瞬間に弾ける光 -->
+		<div class="gacha-burst"></div>
+	</div>
+	
 	<div class="result-container">
 		<h1 class="result-title">診断結果</h1>
 
