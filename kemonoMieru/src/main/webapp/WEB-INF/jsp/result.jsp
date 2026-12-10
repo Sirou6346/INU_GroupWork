@@ -86,7 +86,7 @@
 					</span>
 				</p>
 
-				<!-- 割合グラフ（animalStats の上位3種＋その他を自動表示） -->
+				<!-- 割合グラフ（animalStats の上位4種＋その他を自動表示） -->
 				<div class="statistics-area">
 					<p class="sub-heading">── 召喚されたケモノたち ──</p>
 					<div class="chart-wrapper">
