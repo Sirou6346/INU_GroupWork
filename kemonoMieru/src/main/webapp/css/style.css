@@ -512,15 +512,13 @@ body.top-page {
 
 .animal-feature {
     text-align: center;
-    line-height: 2.3;
-    font-size: 17px;
-	letter-spacing: 1.0px;
+    line-height: 2.1;
+    font-size: 16.5px;
+	letter-spacing: 0.8px;
     color: #f5eeff;
-    margin: 4px 0 8px;
+    margin: 4px 0 6px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 	text-wrap: pretty;
-	word-break: keep-all;
-	overflow-wrap: anywhere;
 }
 
 .statistics-area {
