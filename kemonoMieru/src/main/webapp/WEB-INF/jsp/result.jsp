@@ -54,7 +54,7 @@
 		<!-- 収束した瞬間に弾ける光 -->
 		<div class="gacha-burst"></div>
 	</div>
-	
+
 	<div class="result-container">
 		<h1 class="result-title">診断結果</h1>
 
@@ -100,7 +100,7 @@
 				<p class="sub-heading">── 今日の運勢・特徴 ──</p>
 				<p class="animal-feature" style="color: #fff8e7;">
 					<c:out value="${resultDiagnosis.description}" />
-					<br> <span style="color: #e6d4ff;; font-size: 17px;"> <c:choose>
+					<br> <span style="color: #e6d4ff; font-size: 17px;"> <c:choose>
 							<c:when test="${resultDiagnosis.animalName == 'クマムシ'}"><strong style="color: #e6cf9c;">【特徴】</strong>無理な背伸びをせず、肩の力を抜いて自分のペースを守れる静かなサバイバー気質。
                              頑張りすぎたあとはしっかり休んでじっくりエネルギーを蓄えるのが得意。芯が強く寝れば大抵のことは何とかなるタイプ。</c:when>
 							<c:when test="${resultDiagnosis.animalName == 'ウーパールーパー'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。
@@ -179,5 +179,88 @@
 		</div>
 	</div>
 
+	<audio id="bgm"
+		src="${pageContext.request.contextPath}/audio/mata-ashita-to-te-wo-furu-yuugure-no-kaerimichi.mp3"
+		loop preload="auto"></audio>
+	<audio id="gacha-se"
+		src="${pageContext.request.contextPath}/audio/maou_se_magical15.mp3"
+		preload="auto"></audio>
+	<button type="button" id="bgm-toggle"
+		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
+
+<script>
+		(() => {
+			const bgm = document.getElementById("bgm");
+			const se = document.getElementById("gacha-se");
+			const btn = document.getElementById("bgm-toggle");
+			const KEY_ENABLED = "kemonomieru_bgm_enabled";
+			const KEY_TIME = "kemonomieru_bgm_time";
+
+			const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
+			// ユーザーが明示的にOFFにしていなければ、魔法音のあとにBGMを鳴らす
+			const shouldPlayBgm = sessionStorage.getItem(KEY_ENABLED) !== "false";
+
+			bgm.volume = 0.25;
+			if (se) {
+				se.volume = 0.5;
+			}
+
+			function updateButton() {
+				btn.textContent = bgm.paused ? "♪ BGM OFF" : "♪ BGM ON";
+			}
+
+			function startBgm() {
+				if (!shouldPlayBgm) return;
+				if (savedTime > 0 && bgm.duration && savedTime < bgm.duration) {
+					bgm.currentTime = savedTime;
+				}
+				bgm.play()
+					.then(() => {
+						sessionStorage.setItem(KEY_ENABLED, "true");
+					})
+					.catch(() => {})
+					.finally(updateButton);
+			}
+
+			// 1. 魔法音が終わったらBGMを開始
+			if (se) {
+				se.addEventListener("ended", startBgm, { once: true });
+
+				se.currentTime = 0;
+				se.play().catch(() => {
+					// 自動再生がブロックされた場合は、画面をクリックした瞬間に魔法音→BGMの順で鳴らす
+					const unlockAudio = () => {
+						se.currentTime = 0;
+						se.play().catch(startBgm);
+					};
+					document.addEventListener("pointerdown", unlockAudio, { once: true });
+				});
+			} else {
+				startBgm();
+			}
+
+			// 2. 右下のボタンでBGMのON/OFF切り替え
+			btn.addEventListener("click", async () => {
+				if (bgm.paused) {
+					try {
+						await bgm.play();
+						sessionStorage.setItem(KEY_ENABLED, "true");
+					} catch (e) {
+						sessionStorage.setItem(KEY_ENABLED, "false");
+					}
+				} else {
+					bgm.pause();
+					sessionStorage.setItem(KEY_ENABLED, "false");
+				}
+				updateButton();
+			});
+
+			window.addEventListener("pagehide", () => {
+				sessionStorage.setItem(KEY_TIME, String(bgm.currentTime || 0));
+			});
+
+			updateButton();
+		})();
+	</script>
 </body>
 </html>
