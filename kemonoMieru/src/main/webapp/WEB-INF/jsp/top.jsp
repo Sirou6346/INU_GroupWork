@@ -10,7 +10,7 @@
 <title>ケモノミエール - トップ</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body>
+<body class="top-page">
 
 <div class="top-container">
 	<c:if test="${not empty user}">
