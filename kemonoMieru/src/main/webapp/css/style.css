@@ -1046,6 +1046,82 @@ body.result-body .result-container {
   }
 }
 
+/* =========================================
+   円グラフ＆凡例の登場アニメーション
+========================================= */
+
+/* @property を使うと conic-gradient の角度を滑らかにアニメーションできる */
+@property --chart-sweep {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.chart {
+    position: relative;
+    overflow: hidden;
+    /* 最初は小さく透明にしておき、ガチャ演出後にくるっと出現 */
+    opacity: 0;
+    transform: scale(0.75) rotate(-90deg);
+    animation: chartSpinIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+}
+
+/* 扇形が時計回りにくるくるっと広がるマスク */
+.chart::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: conic-gradient(
+        transparent 0deg var(--chart-sweep),
+        rgba(16, 9, 28, 0.96) var(--chart-sweep) 360deg
+    );
+    animation: chartSweepReveal 1.1s cubic-bezier(0.25, 1, 0.5, 1) 1.6s forwards;
+}
+
+@keyframes chartSpinIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.75) rotate(-90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes chartSweepReveal {
+    0% {
+        --chart-sweep: 0deg;
+    }
+    100% {
+        --chart-sweep: 360deg;
+    }
+}
+
+/* 右側の凡例リスト：1位（上）から順番にスライドイン */
+.chart-legend li {
+    opacity: 0;
+    transform: translateX(14px);
+    animation: legendFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-legend li:nth-child(1) { animation-delay: 1.85s; }
+.chart-legend li:nth-child(2) { animation-delay: 2.00s; }
+.chart-legend li:nth-child(3) { animation-delay: 2.15s; }
+.chart-legend li:nth-child(4) { animation-delay: 2.30s; }
+.chart-legend li:nth-child(5) { animation-delay: 2.45s; }
+
+@keyframes legendFadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
 /* =========================================
    5. スマホ・狭幅画面表示対応（全画面共通）
