@@ -262,7 +262,7 @@ body.result-body {
 
 body.top-page {
     background-image: url("../images/top_bg.gif");
-    background-size: cover;
+    background-size: 100% 100%;
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
