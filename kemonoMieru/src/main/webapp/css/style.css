@@ -1063,7 +1063,7 @@ body.result-body .result-container {
     /* 最初は小さく透明にしておき、ガチャ演出後にくるっと出現 */
     opacity: 0;
     transform: scale(0.75) rotate(-90deg);
-    animation: chartSpinIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+    animation: chartSpinIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 4.0s forwards;
 }
 
 /* 扇形が時計回りにくるくるっと広がるマスク */
@@ -1076,7 +1076,7 @@ body.result-body .result-container {
         transparent 0deg var(--chart-sweep),
         rgba(16, 9, 28, 0.96) var(--chart-sweep) 360deg
     );
-    animation: chartSweepReveal 1.1s cubic-bezier(0.25, 1, 0.5, 1) 1.6s forwards;
+    animation: chartSweepReveal 1.1s cubic-bezier(0.25, 1, 0.5, 1) 4.0s forwards;
 }
 
 @keyframes chartSpinIn {
@@ -1106,11 +1106,11 @@ body.result-body .result-container {
     animation: legendFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.chart-legend li:nth-child(1) { animation-delay: 1.85s; }
-.chart-legend li:nth-child(2) { animation-delay: 2.00s; }
-.chart-legend li:nth-child(3) { animation-delay: 2.15s; }
-.chart-legend li:nth-child(4) { animation-delay: 2.30s; }
-.chart-legend li:nth-child(5) { animation-delay: 2.45s; }
+.chart-legend li:nth-child(1) { animation-delay: 4.60s; }
+.chart-legend li:nth-child(2) { animation-delay: 4.80s; }
+.chart-legend li:nth-child(3) { animation-delay: 5.00s; }
+.chart-legend li:nth-child(4) { animation-delay: 5.20s; }
+.chart-legend li:nth-child(5) { animation-delay: 5.40s; }
 
 @keyframes legendFadeSlide {
     0% {
