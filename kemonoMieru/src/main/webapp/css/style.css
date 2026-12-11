@@ -260,6 +260,15 @@ body.result-body {
     color: #f5d99b;
 }
 
+body.top-page {
+    background-image: url("../images/top_bg.gif");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #0d061a;
+}
+
 /* =========================================
    3. 質問画面 (question.jsp)
 ========================================= */
