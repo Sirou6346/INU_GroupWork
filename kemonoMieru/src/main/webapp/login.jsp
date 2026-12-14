@@ -74,12 +74,12 @@
 		<form action="LoginServlet" method="post" class="login-form">
 			<div class="login-group">
 				<label for="name">ログインID</label>
-				<input type="text" id="name" name="name" class="login-input">
+				<input type="text" id="name" name="name" maxlength="10" class="login-input">
 			</div>
 
 			<div class="login-group">
 				<label for="pass">パスワード</label>
-				<input type="password" id="pass" name="pass" class="login-input">
+				<input type="password" id="pass" name="pass" maxlength="4" class="login-input">
 			</div>
 
 			<!-- ログインIDが入力されていない場合のみ表示される -->
