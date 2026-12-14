@@ -60,11 +60,6 @@ public class ResultServlet extends HttpServlet {
 		List<Diagnosis> historyList = diagnosisdao.
 			findByUserIdOrderByDiagnosedAtDesc(user.getUserId());
 		
-		// 今回の診断結果（diaId）は「過去の診断結果」から除外して、それ以前だけ残す
-		if (historyList != null) {
-			historyList.removeIf(d -> d.getDiagnosisId() == diaId);
-		}
-		
 		request.setAttribute("historyList", historyList);
 				
 		//　全体の統計結果をDiagnosisDAOから取得してリクエストに保存する
