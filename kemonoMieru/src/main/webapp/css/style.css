@@ -166,6 +166,113 @@ body.result-body {
     box-shadow: 0 0 15px #a66bd1;
 }
 
+
+/*紫色の煙アニメーション */
+
+body.login-body {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* SVGフィルター */
+.smoke-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* 煙の表示領域 */
+.smoke-motion {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 煙の共通設定 */
+.smoke-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    opacity: 0.62;
+    filter: url(#smokeWobble);
+    transform-origin: center;
+    will-change: transform, filter;
+}
+
+/* 左側 */
+.smoke-left {
+    animation: smokeLeftSway 32s ease-in-out infinite alternate;
+}
+
+/* 右側 */
+.smoke-right {
+    animation: smokeRightSway 36s ease-in-out infinite alternate;
+}
+
+/* 下側 */
+.smoke-bottom {
+    animation: smokeBottomSway 40s ease-in-out infinite alternate;
+}
+
+/* 左側のゆらぎ */
+@keyframes smokeLeftSway {
+    0% {
+        transform: translate(-28px, 12px) scale(1);
+    }
+    50% {
+        transform: translate(32px, -18px) scale(1.02);
+    }
+    100% {
+        transform: translate(-22px, 14px) scale(1.01);
+    }
+}
+
+/* 右側のゆらぎ */
+@keyframes smokeRightSway {
+    0% {
+        transform: translate(28px, -12px) scale(1.01);
+    }
+    50% {
+        transform: translate(-32px, 18px) scale(1.02);
+    }
+    100% {
+        transform: translate(22px, -14px) scale(1);
+    }
+}
+
+/* 下側のゆらぎ */
+@keyframes smokeBottomSway {
+    0% {
+        transform: translate(-26px, -6px) scaleX(1);
+    }
+    50% {
+        transform: translate(28px, -16px) scaleX(1.02);
+    }
+    100% {
+        transform: translate(-24px, -6px) scaleX(1.01);
+    }
+}
+
+/* ログインフォームは最前面 */
+body.login-body .login-container {
+    position: relative;
+    z-index: 5;
+}
+
+/* 動きを減らす設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+    .smoke-layer {
+        animation: none;
+        filter: none;
+    }
+}
+
 /* =========================================
    2. トップ画面 (top.jsp)
 ========================================= */
@@ -1080,3 +1187,4 @@ body.result-body .result-container {
         text-align: center;
     }
 }
+

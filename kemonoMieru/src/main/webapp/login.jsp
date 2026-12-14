@@ -15,6 +15,57 @@
 </head>
 <body class="login-body">
 
+	<!-- 煙の変形フィルター -->
+	<svg class="smoke-svg-defs"
+	     xmlns="http://www.w3.org/2000/svg">
+	    <filter id="smokeWobble"
+	            x="-20%" y="-20%"
+	            width="140%" height="140%">
+	
+	        <feTurbulence
+	            type="fractalNoise"
+	            baseFrequency="0.008 0.015"
+	            numOctaves="2"
+	            seed="7"
+	            result="noise">
+	
+	            <animate
+	                attributeName="baseFrequency"
+	                values="0.007 0.013;0.012 0.021;0.007 0.013"
+	                dur="28s"
+	                repeatCount="indefinite"/>
+	        </feTurbulence>
+	
+	        <feDisplacementMap
+	            in="SourceGraphic"
+	            in2="noise"
+	            scale="28"
+	            xChannelSelector="R"
+	            yChannelSelector="G">
+	
+	            <animate
+	                attributeName="scale"
+	                values="18;38;18"
+	                dur="24s"
+	                repeatCount="indefinite"/>
+	        </feDisplacementMap>
+	    </filter>
+	</svg>
+
+	<!-- 動く煙 -->
+	<div class="smoke-motion">
+	
+	    <img class="smoke-layer smoke-left"
+	         src="${pageContext.request.contextPath}/images/mist-left.png">
+	
+	    <img class="smoke-layer smoke-right"
+	         src="${pageContext.request.contextPath}/images/mist-right.png">
+	
+	    <img class="smoke-layer smoke-bottom"
+	         src="${pageContext.request.contextPath}/images/mist-bottom.png">
+	
+	</div>
+
 	<div class="login-container">
 		<h1 class="login-title">ケモノミエール</h1>
 		<div class="title-divider">✦</div>
@@ -72,5 +123,6 @@
 		
 		<input type="submit" value="ログイン">
 	</form> --%>
+	
 </body>
 </html>
