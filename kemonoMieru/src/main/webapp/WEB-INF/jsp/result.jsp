@@ -79,8 +79,9 @@
 							<div class="history-item">
 								🐾
 								<c:out value="${history.animalName}" />
-								<span class="history-date">(<c:out
-										value="${history.diagnosedAt.toLocalDate()}" />)
+								<span class="history-date">
+								        (<c:out value="${history.diagnosedAt.toLocalDate()}" />
+										<c:out value="${history.diagnosedAt.toLocalTime().toString().substring(0, 5)}" />)
 								</span>
 							</div>
 						</c:forEach>
