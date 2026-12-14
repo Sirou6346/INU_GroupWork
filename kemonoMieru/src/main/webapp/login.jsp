@@ -123,9 +123,6 @@
 		
 		<input type="submit" value="ログイン">
 	</form> --%>
-<<<<<<< HEAD
-	
-=======
 
 	<!-- ↓ ここの「ログイン用BGMファイル名.mp3」を実際のファイル名に変えるだけ -->
 	<audio id="bgm"
@@ -205,6 +202,6 @@
 			updateButton();
 		})();
 	</script>
->>>>>>> branch 'main' of https://github.com/Okada0102/KEMONOMIERU.git
+
 </body>
 </html>
