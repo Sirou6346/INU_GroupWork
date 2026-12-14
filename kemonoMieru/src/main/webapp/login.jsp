@@ -123,6 +123,88 @@
 		
 		<input type="submit" value="ログイン">
 	</form> --%>
+<<<<<<< HEAD
 	
+=======
+
+	<!-- ↓ ここの「ログイン用BGMファイル名.mp3」を実際のファイル名に変えるだけ -->
+	<audio id="bgm"
+		src="${pageContext.request.contextPath}/audio/双子の秘密.mp3"
+		loop preload="auto"></audio>
+	<button type="button" id="bgm-toggle"
+		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
+
+	<script>
+		(() => {
+			const bgm = document.getElementById("bgm");
+			const btn = document.getElementById("bgm-toggle");
+			// 他の画面と混ざらないようにログイン画面専用キーにしている
+			const KEY_ENABLED = "kemonomieru_login_bgm_enabled";
+			const KEY_TIME = "kemonomieru_login_bgm_time";
+
+			const shouldPlay = sessionStorage.getItem(KEY_ENABLED) !== "false";
+			const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
+
+			bgm.volume = 0.25;
+
+			function updateButton() {
+				btn.textContent = bgm.paused ? "♪ BGM OFF" : "♪ BGM ON";
+			}
+
+			function applySavedTime() {
+				if (savedTime > 0 && bgm.duration && savedTime < bgm.duration) {
+					bgm.currentTime = savedTime;
+				}
+			}
+
+			bgm.addEventListener("loadedmetadata", () => {
+				applySavedTime();
+				if (shouldPlay) {
+					bgm.play()
+						.then(() => {
+							sessionStorage.setItem(KEY_ENABLED, "true");
+						})
+						.catch(() => {
+							const resumeOnInteract = () => {
+								applySavedTime();
+								bgm.play()
+									.then(() => {
+										sessionStorage.setItem(KEY_ENABLED, "true");
+										updateButton();
+									})
+									.catch(() => {});
+							};
+							document.addEventListener("pointerdown", resumeOnInteract, { once: true });
+						})
+						.finally(updateButton);
+				} else {
+					updateButton();
+				}
+			});
+
+			btn.addEventListener("click", async () => {
+				if (bgm.paused) {
+					try {
+						applySavedTime();
+						await bgm.play();
+						sessionStorage.setItem(KEY_ENABLED, "true");
+					} catch (e) {
+						sessionStorage.setItem(KEY_ENABLED, "false");
+					}
+				} else {
+					bgm.pause();
+					sessionStorage.setItem(KEY_ENABLED, "false");
+				}
+				updateButton();
+			});
+
+			window.addEventListener("pagehide", () => {
+				sessionStorage.setItem(KEY_TIME, String(bgm.currentTime || 0));
+			});
+
+			updateButton();
+		})();
+	</script>
+>>>>>>> branch 'main' of https://github.com/Okada0102/KEMONOMIERU.git
 </body>
 </html>
