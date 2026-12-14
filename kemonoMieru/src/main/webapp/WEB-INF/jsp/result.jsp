@@ -101,7 +101,7 @@
 				<p class="sub-heading">── 今日の運勢・特徴 ──</p>
 				<p class="animal-feature" style="color: #fff8e7;">
 					<c:out value="${resultDiagnosis.description}" />
-					<br> <span style="color: #e6d4ff; font-size: 17px;"> <c:choose>
+					<span style="display: inline-block; margin-top: 12px; color: #e6d4ff; font-size: 17px;"> <c:choose>
 							<c:when test="${resultDiagnosis.animalName == 'クマムシ'}"><strong style="color: #e6cf9c;">【特徴】</strong>無理な背伸びをせず、肩の力を抜いて自分のペースを守れる静かなサバイバー気質。
                              頑張りすぎたあとはしっかり休んでじっくりエネルギーを蓄えるのが得意。芯が強く寝れば大抵のことは何とかなるタイプ。</c:when>
 							<c:when test="${resultDiagnosis.animalName == 'ウーパールーパー'}"><strong style="color: #e6cf9c;">【特徴】</strong>周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。
