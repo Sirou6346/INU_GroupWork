@@ -49,7 +49,7 @@
 
   <!-- ↓ ここの「質問用BGMファイル名.mp3」を実際のファイル名に変えるだけ -->
   <audio id="bgm"
-    src="${pageContext.request.contextPath}/audio/質問用BGMファイル名.mp3"
+    src="${pageContext.request.contextPath}/audio/bgm.mp3"
     loop preload="auto"></audio>
   <button type="button" id="bgm-toggle"
     style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
