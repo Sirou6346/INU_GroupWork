@@ -64,7 +64,7 @@
 			<div class="result-left">
 				<div class="animal-image-area">
 					<img
-						src="${pageContext.request.contextPath}/${resultDiagnosis.imagePath}"
+						src="${pageContext.request.contextPath}/images/${resultDiagnosis.imagePath}"
 						alt="<c:out value='${resultDiagnosis.animalName}'/>"
 						class="animal-image">
 				</div>
