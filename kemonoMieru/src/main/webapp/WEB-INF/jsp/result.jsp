@@ -186,79 +186,141 @@
 	<audio id="gacha-se"
 		src="${pageContext.request.contextPath}/audio/シュワーン.mp3"
 		preload="auto"></audio>
+	<audio id="reveal-se"
+		src="${pageContext.request.contextPath}/audio/キラリーン.mp3"
+		preload="auto"></audio>
 	<button type="button" id="bgm-toggle"
 		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
 
-<script>
+	<script>
 		(() => {
 			const bgm = document.getElementById("bgm");
 			const se = document.getElementById("gacha-se");
+			const revealSe = document.getElementById("reveal-se");
+			const flippingCard = document.querySelector(".flipping-card");
 			const btn = document.getElementById("bgm-toggle");
-			const KEY_ENABLED = "kemonomieru_bgm_enabled";
-			const KEY_TIME = "kemonomieru_bgm_time";
+			if (!bgm || !btn) return;
 
+			const KEY_ENABLED = "kemonomieru_bgm_enabled";
+			const trackKey = (bgm.getAttribute("src") || "default").split("/").pop();
+			const KEY_TIME = `kemonomieru_bgm_time_${trackKey}`;
+
+			const shouldPlay = sessionStorage.getItem(KEY_ENABLED) !== "false";
 			const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
-			// ユーザーが明示的にOFFにしていなければ、魔法音のあとにBGMを鳴らす
-			const shouldPlayBgm = sessionStorage.getItem(KEY_ENABLED) !== "false";
+			let lastSavedAt = 0;
+			let revealPlayed = false;
+			let audioUnlocked = false;
 
 			bgm.volume = 0.25;
-			if (se) {
-				se.volume = 0.5;
-			}
+			if (se) se.volume = 0.5;
+			if (revealSe) revealSe.volume = 0.55;
 
 			function updateButton() {
 				btn.textContent = bgm.paused ? "♪ BGM OFF" : "♪ BGM ON";
 			}
 
-			function startBgm() {
-				if (!shouldPlayBgm) return;
-				if (savedTime > 0 && bgm.duration && savedTime < bgm.duration) {
+			function saveTime(force = false) {
+				const now = Date.now();
+				if (!force && now - lastSavedAt < 500) return;
+				lastSavedAt = now;
+				sessionStorage.setItem(KEY_TIME, String(bgm.currentTime || 0));
+			}
+
+			function applySavedTime() {
+				if (savedTime > 0 && Number.isFinite(bgm.duration) && savedTime < bgm.duration) {
 					bgm.currentTime = savedTime;
 				}
-				bgm.play()
-					.then(() => {
-						sessionStorage.setItem(KEY_ENABLED, "true");
-					})
-					.catch(() => {})
-					.finally(updateButton);
 			}
 
-			// 1. 魔法音が終わったらBGMを開始
-			if (se) {
-				se.addEventListener("ended", startBgm, { once: true });
+			async function playBgm() {
+				applySavedTime();
+				try {
+					await bgm.play();
+					sessionStorage.setItem(KEY_ENABLED, "true");
+					updateButton();
+					return true;
+				} catch (e) {
+					updateButton();
+					return false;
+				}
+			}
 
-				se.currentTime = 0;
-				se.play().catch(() => {
-					// 自動再生がブロックされた場合は、画面をクリックした瞬間に魔法音→BGMの順で鳴らす
-					const unlockAudio = () => {
-						se.currentTime = 0;
-						se.play().catch(startBgm);
-					};
-					document.addEventListener("pointerdown", unlockAudio, { once: true });
+			async function playRevealSe() {
+				if (!revealSe || revealPlayed) return;
+				revealPlayed = true;
+				try {
+					revealSe.currentTime = 0;
+					await revealSe.play();
+				} catch (e) {
+					revealPlayed = false;
+				}
+			}
+
+			function bindUnlockOnce(action) {
+				const handler = async () => {
+					audioUnlocked = true;
+					document.removeEventListener("pointerdown", handler);
+					document.removeEventListener("keydown", handler);
+					await action();
+				};
+				document.addEventListener("pointerdown", handler, { once: true });
+				document.addEventListener("keydown", handler, { once: true });
+			}
+
+			// カード回転アニメが終わったタイミングで「キラーん」
+			if (flippingCard && revealSe) {
+				flippingCard.addEventListener("animationend", (e) => {
+					if (e.target !== flippingCard) return;
+					if (audioUnlocked || shouldPlay) {
+						playRevealSe();
+					}
 				});
-			} else {
-				startBgm();
 			}
 
-			// 2. 右下のボタンでBGMのON/OFF切り替え
+			bgm.addEventListener("loadedmetadata", async () => {
+				if (!shouldPlay) {
+					updateButton();
+					return;
+				}
+				if (se) {
+					se.addEventListener("ended", playBgm, { once: true });
+					try {
+						se.currentTime = 0;
+						await se.play();
+						audioUnlocked = true;
+					} catch (e) {
+						bindUnlockOnce(async () => {
+							try {
+								se.currentTime = 0;
+								await se.play();
+							} catch (err) {
+								await playBgm();
+							}
+						});
+					}
+				} else {
+					const ok = await playBgm();
+					if (!ok) bindUnlockOnce(playBgm);
+				}
+			});
+
 			btn.addEventListener("click", async () => {
 				if (bgm.paused) {
-					try {
-						await bgm.play();
-						sessionStorage.setItem(KEY_ENABLED, "true");
-					} catch (e) {
-						sessionStorage.setItem(KEY_ENABLED, "false");
-					}
+					const ok = await playBgm();
+					if (!ok) sessionStorage.setItem(KEY_ENABLED, "false");
 				} else {
 					bgm.pause();
 					sessionStorage.setItem(KEY_ENABLED, "false");
+					updateButton();
 				}
-				updateButton();
 			});
 
-			window.addEventListener("pagehide", () => {
-				sessionStorage.setItem(KEY_TIME, String(bgm.currentTime || 0));
+			bgm.addEventListener("timeupdate", () => saveTime(false));
+			document.addEventListener("click", (e) => {
+				if (e.target.closest("a, button")) saveTime(true);
 			});
+			document.addEventListener("submit", () => saveTime(true), true);
+			window.addEventListener("pagehide", () => saveTime(true));
 
 			updateButton();
 		})();
