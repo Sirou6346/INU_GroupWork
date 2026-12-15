@@ -187,7 +187,7 @@
 		src="${pageContext.request.contextPath}/audio/シュワーン.mp3"
 		preload="auto"></audio>
 	<audio id="reveal-se"
-		src="${pageContext.request.contextPath}/audio/キラリーン.mp3"
+		src="${pageContext.request.contextPath}/audio/キラーン.mp3"
 		preload="auto"></audio>
 	<button type="button" id="bgm-toggle"
 		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
