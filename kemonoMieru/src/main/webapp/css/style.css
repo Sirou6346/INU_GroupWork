@@ -79,17 +79,22 @@ body.result-body {
 }
 
 .login-container {
-    max-width: 480px;
-    width: calc(100% - 32px);
-    margin: calc(50vh - 185px) auto 40px;
-    padding: 24px 28px;
-    background: rgba(15, 8, 29, 0.88);
-    border: 2px solid #c5a15b;
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
-    text-align: center;
-	opacity: 0;
-	animation: loginFadeIn 1.4s ease-out 0.6s forwards;
+max-width: 680px;
+width: calc(100% - 32px);
+min-height: 460px;
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+justify-content: center;
+margin: calc(50vh - 260px) auto 30px;
+padding: 45px 30px;
+background: rgba(15, 8, 29, 0.88);
+border: 2px solid #c5a15b;
+border-radius: 12px;
+box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
+text-align: center;
+opacity: 0;
+animation: loginFadeIn 1.4s ease-out 0.6s forwards;
 }
 
 .login-subtitle {
@@ -100,6 +105,9 @@ body.result-body {
 }
 
 .login-form {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
     text-align: left;
 }
 
@@ -277,14 +285,20 @@ body.login-body .login-container {
    2. トップ画面 (top.jsp)
 ========================================= */
 .top-container {
-    max-width: 680px;
-    margin: calc(50vh - 260px) auto 30px;
-    padding: 45px 30px;
-    background: rgba(15, 8, 29, 0.88);
-    border: 2px solid #c5a15b;
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
-    text-align: center;
+max-width: 680px;
+width: calc(100% - 32px);
+min-height: 460px;
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+justify-content: center;
+margin: calc(50vh - 260px) auto 30px;
+padding: 45px 30px;
+background: rgba(15, 8, 29, 0.88);
+border: 2px solid #c5a15b;
+border-radius: 12px;
+box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
+text-align: center;
 }
 
 .top-welcome {
