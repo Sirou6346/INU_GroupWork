@@ -56,40 +56,21 @@
   <script>
     (() => {
       const bgm = document.getElementById("bgm");
-      const se = document.getElementById("gacha-se");
       const btn = document.getElementById("bgm-toggle");
       if (!bgm || !btn) return;
 
       const KEY_ENABLED = "kemonomieru_bgm_enabled";
-      const trackKey = (bgm.getAttribute("src") || "default").split("/").pop();
-      const KEY_TIME = `kemonomieru_bgm_time_${trackKey}`;
-
       const shouldPlay = sessionStorage.getItem(KEY_ENABLED) !== "false";
-      const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
-      let lastSavedAt = 0;
+      let initStarted = false;
 
       bgm.volume = 0.25;
-      if (se) se.volume = 0.5;
 
       function updateButton() {
         btn.textContent = bgm.paused ? "♪ BGM OFF" : "♪ BGM ON";
       }
 
-      function saveTime(force = false) {
-        const now = Date.now();
-        if (!force && now - lastSavedAt < 500) return;
-        lastSavedAt = now;
-        sessionStorage.setItem(KEY_TIME, String(bgm.currentTime || 0));
-      }
-
-      function applySavedTime() {
-        if (savedTime > 0 && Number.isFinite(bgm.duration) && savedTime < bgm.duration) {
-          bgm.currentTime = savedTime;
-        }
-      }
-
       async function playBgm() {
-        applySavedTime();
+        bgm.currentTime = 0;
         try {
           await bgm.play();
           sessionStorage.setItem(KEY_ENABLED, "true");
@@ -111,31 +92,17 @@
         document.addEventListener("keydown", handler, { once: true });
       }
 
-      bgm.addEventListener("loadedmetadata", async () => {
+      function initAudio() {
+        if (initStarted) return;
+        initStarted = true;
         if (!shouldPlay) {
           updateButton();
           return;
         }
-        if (se) {
-          se.addEventListener("ended", playBgm, { once: true });
-          try {
-            se.currentTime = 0;
-            await se.play();
-          } catch (e) {
-            bindUnlockOnce(async () => {
-              try {
-                se.currentTime = 0;
-                await se.play();
-              } catch (err) {
-                await playBgm();
-              }
-            });
-          }
-        } else {
-          const ok = await playBgm();
+        playBgm().then((ok) => {
           if (!ok) bindUnlockOnce(playBgm);
-        }
-      });
+        });
+      }
 
       btn.addEventListener("click", async () => {
         if (bgm.paused) {
@@ -148,12 +115,11 @@
         }
       });
 
-      bgm.addEventListener("timeupdate", () => saveTime(false));
-      document.addEventListener("click", (e) => {
-        if (e.target.closest("a, button")) saveTime(true);
-      });
-      document.addEventListener("submit", () => saveTime(true), true);
-      window.addEventListener("pagehide", () => saveTime(true));
+      if (bgm.readyState >= 1) {
+        initAudio();
+      } else {
+        bgm.addEventListener("loadedmetadata", initAudio, { once: true });
+      }
 
       updateButton();
     })();
