@@ -715,6 +715,14 @@ body.top-page {
     border-color: #f5d99b;
 }
 
+.deco-icon {
+color: #f5d99b;
+font-size: 16px;
+letter-spacing: 4px;
+margin: 0 8px;
+text-shadow: 0 0 8px rgba(245, 217, 155, 0.8), 0 0 14px #a66bd1;
+vertical-align: middle;
+}
 
 
 /*前田追記中*/

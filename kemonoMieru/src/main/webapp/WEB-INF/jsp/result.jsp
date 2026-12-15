@@ -70,7 +70,7 @@
 				</div>
 
 				<div class="history-area">
-					<h3 class="history-title">── 診断結果一覧 ──</h3>
+					<h3 class="history-title"> 診断結果一覧 </h3>
 					<div class="history-list">
 
 						<%-- サーブレットから渡された履歴リストの中身を1件ずつ取り出す
@@ -98,7 +98,8 @@
 					</h2>
 				</div>
 
-				<p class="sub-heading">── 今日の運勢・特徴 ──</p>
+				<p class="sub-heading">
+				<span class="deco-icon">☾ ✦</span> 今日の運勢・特徴 <span class="deco-icon">✦ ☽</span></p>
 				<p class="animal-feature" style="color: #fff8e7;">
 					<c:out value="${resultDiagnosis.description}" />
 					<span style="display: inline-block; margin-top: 12px; color: #e6d4ff; font-size: 17px;"> <c:choose>
@@ -128,7 +129,7 @@
 
 				<!-- 割合グラフ（animalStats の上位4種＋その他を自動表示） -->
 				<div class="statistics-area">
-					<p class="sub-heading">── 召喚されたケモノたち ──</p>
+					<p class="sub-heading"> 召喚されたケモノたち </p>
 					<div class="chart-wrapper">
 						<c:set var="p0"
 							value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
