@@ -184,7 +184,7 @@
 		src="${pageContext.request.contextPath}/audio/mata-ashita-to-te-wo-furu-yuugure-no-kaerimichi.mp3"
 		loop preload="auto"></audio>
 	<audio id="gacha-se"
-		src="${pageContext.request.contextPath}/audio/maou_se_magical15.mp3"
+		src="${pageContext.request.contextPath}/audio/シュワーン.mp3"
 		preload="auto"></audio>
 	<button type="button" id="bgm-toggle"
 		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
