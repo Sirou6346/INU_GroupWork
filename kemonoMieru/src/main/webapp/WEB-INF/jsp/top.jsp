@@ -33,7 +33,7 @@
 </div>
 
 <audio id="bgm"
-	src="${pageContext.request.contextPath}/audio/mata-ashita-to-te-wo-furu-yuugure-no-kaerimichi.mp3"
+	src="${pageContext.request.contextPath}/audio/6月の遠雷.mp3"
 	loop preload="auto"></audio>
 <button type="button" id="bgm-toggle"
 	style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
