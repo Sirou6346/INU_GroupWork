@@ -1444,7 +1444,7 @@ body.result-body .result-container {
 
 .dialog-animal-img {
 	width: 100%;
-	max-width: 230px;
+	max-width: 250px;
 	height: auto;
 	aspect-ratio: 2 / 3;
 	object-fit: cover;

@@ -467,24 +467,27 @@
 		})();
 	</script>
 
-	<!-- 前田編集中 -->
 	<dialog id="history-detail-dialog" class="animal-dialog">
+		<span class="corner-star tl" aria-hidden="true">✦</span>
+		<span class="corner-star tr" aria-hidden="true">✦</span>
+		<span class="corner-star bl" aria-hidden="true">✦</span>
+		<span class="corner-star br" aria-hidden="true">✦</span>
 	<div class="dialog-inner">
 		<button type="button" id="close-history-dialog" class="dialog-close"
 			aria-label="閉じる">✕</button>
-		<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
+		<p class="dialog-sub">✦ 過去の診断結果 ✦</p><br>
 		<div class="dialog-layout">
 			<div class="dialog-left">
 				<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
 			</div>
 			<div class="dialog-right">
-				<div class="animal-name-box-sub">
+				<div class="dialog-animal-name-box">
 					<h3 id="dialog-animal-name" class="dialog-animal-name"></h3>
-					<br>
+				</div>
 					<p id="dialog-animal-desc" class="dialog-animal-desc"></p>
 					<br>
 					<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
-					<br> <br>
+					<br>
 					<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
 				</div>
 			</div>
@@ -546,12 +549,13 @@
 	
 					if (nameEl) nameEl.textContent = animalName;
 					if (descEl) {
-						descEl.textContent = description;
+						descEl.textContent = description.replaceAll("。", "。\n").trim();
 						descEl.style.display = description ? "block" : "none";
 					}
 					if (dateEl) {
-						dateEl.textContent = diagnosedAt ? "診断日時：" + diagnosedAt : "";
-						dateEl.style.display = diagnosedAt ? "block" : "none";
+						const formattedDate = diagnosedAt ? diagnosedAt.replace("T", " ").slice(0, 16) : "";
+						dateEl.textContent = formattedDate ? "診断日時：" + formattedDate : "";
+						dateEl.style.display = formattedDate ? "block" : "none";
 					}
 	
 					if (imagePath) {
@@ -583,7 +587,6 @@
 			});
 		})();
 	</script>
-	<!-- ここまで -->
 
 </body>
 </html>
