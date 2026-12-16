@@ -48,6 +48,7 @@ body.result-body {
 }
 
 .title-divider {
+	width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -79,27 +80,35 @@ body.result-body {
 }
 
 .login-container {
-    max-width: 480px;
-    width: calc(100% - 32px);
-    margin: calc(50vh - 185px) auto 40px;
-    padding: 24px 28px;
-    background: rgba(15, 8, 29, 0.88);
-    border: 2px solid #c5a15b;
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
-    text-align: center;
-	opacity: 0;
-	animation: loginFadeIn 1.4s ease-out 0.6s forwards;
+max-width: 680px;
+width: calc(100% - 32px);
+min-height: 460px;
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+justify-content: center;
+margin: calc(50vh - 260px) auto 30px;
+padding: 45px 30px;
+background: rgba(15, 8, 29, 0.88);
+border: 2px solid #c5a15b;
+border-radius: 12px;
+box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
+text-align: center;
+opacity: 0;
+animation: loginFadeIn 1.4s ease-out 0.6s forwards;
 }
 
 .login-subtitle {
     color: #d8be85;
     font-size: 15px;
     letter-spacing: 2px;
-    margin: 0 0 16px;
+    margin: 0 0 22px;
 }
 
 .login-form {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
     text-align: left;
 }
 
@@ -146,7 +155,7 @@ body.result-body {
 
 .login-button-area {
     text-align: center;
-    margin-top: 16px;
+    margin-top: 35px;
 }
 
 .login-button {
@@ -277,14 +286,20 @@ body.login-body .login-container {
    2. トップ画面 (top.jsp)
 ========================================= */
 .top-container {
-    max-width: 680px;
-    margin: calc(50vh - 260px) auto 30px;
-    padding: 45px 30px;
-    background: rgba(15, 8, 29, 0.88);
-    border: 2px solid #c5a15b;
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
-    text-align: center;
+max-width: 680px;
+width: calc(100% - 32px);
+min-height: 460px;
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+justify-content: center;
+margin: calc(50vh - 260px) auto 30px;
+padding: 45px 30px;
+background: rgba(15, 8, 29, 0.88);
+border: 2px solid #c5a15b;
+border-radius: 12px;
+box-shadow: 0 0 25px rgba(130, 70, 190, 0.4);
+text-align: center;
 }
 
 .top-welcome {
@@ -503,14 +518,7 @@ body.top-page {
     letter-spacing: 8px;
     margin: 18px 0 24px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-.result-title::before,
-.result-title::after {
-    content: " ✦ ";
-    color: #c5a15b;
-    font-size: 20px;
-    vertical-align: middle;
+	padding-left: 8px;
 }
 
 .result-grid {
@@ -592,10 +600,13 @@ body.top-page {
 }
 
 .sub-heading {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     color: #e6cf9c;
     font-size: 18px;
-	font-weight: bold; 
+    font-weight: bold;
     letter-spacing: 2px;
     margin: 0;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
@@ -725,6 +736,13 @@ text-shadow: 0 0 8px rgba(245, 217, 155, 0.8), 0 0 14px #a66bd1;
 vertical-align: middle;
 }
 
+.star-emblem {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+}
 
 /*前田追記中*/
 
