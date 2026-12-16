@@ -240,7 +240,7 @@
 					</c:forEach>
 
 					<p class="sub-heading"> 召喚されたケモノたち
-						<span class="total-count">（累計 <c:out value="${totalCount}" />回）</span>
+						<span class="total-count">（総召喚数： <c:out value="${totalCount}" />体）</span>
 					</p>
 
 					<div class="chart-wrapper">
