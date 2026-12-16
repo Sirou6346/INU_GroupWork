@@ -75,7 +75,7 @@
 
 						<%-- サーブレットから渡された履歴リストの中身を1件ずつ取り出す
      historyに入れ、件数分だけ <div class="history-item">🐾 ...</div> を自動で繰り返し作る--%>
-						<c:forEach var="history" items="${historyList}" begin="0" end="5">
+						<%-- <c:forEach var="history" items="${historyList}" begin="0" end="5">
 							<div class="history-item">
 								🐾
 								<c:out value="${history.animalName}" />
@@ -84,7 +84,27 @@
 										<c:out value="${history.diagnosedAt.toLocalTime().toString().substring(0, 5)}" />)
 								</span>
 							</div>
+						</c:forEach> --%>
+						
+						<!-- 診断一覧をクリックすると過去の結果の詳細がダイアログで出るようにする -->
+						<c:forEach var="history" items="${historyList}" begin="0" end="5">
+						    <button type="button"
+						        class="history-item history-item-btn"
+						        data-animal-name="<c:out value='${history.animalName}'/>"
+						        data-image-path="<c:out value='${history.imagePath}'/>"
+						        data-description="<c:out value='${history.description}'/>"
+						        data-diagnosed-at="<c:out value='${history.diagnosedAt}'/>">
+						        🐾  
+						        <c:out value="${history.animalName}" />
+						
+						        <span class="history-date">
+						            (<c:out value="${history.diagnosedAt.toLocalDate()}"/>
+						            <c:out value="${history.diagnosedAt.toLocalTime().toString().substring(0, 5)}"/>)
+						        </span>
+						    </button>
 						</c:forEach>
+						<!-- ここまで -->
+						
 					</div>
 				</div>
 			</div>
@@ -323,5 +343,120 @@
 			updateButton();
 		})();
 	</script>
+	
+	<!-- 前田編集中 -->
+	<dialog id="history-detail-dialog" class="animal-dialog">
+		<div class="dialog-inner">
+			<button type="button" id="close-history-dialog" class="dialog-close" aria-label="閉じる">✕</button>
+			<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
+			<div class="dialog-layout">
+				<div class="dialog-left">
+					<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
+				</div>
+				<div class="dialog-right">
+					<div class="animal-name-box-sub">
+					<h3 id="dialog-animal-name" class="dialog-animal-name"></h3><br>
+					<p id="dialog-animal-desc" class="dialog-animal-desc"></p><br>
+					<p id="dialog-animal-feature" class="dialog-animal-feature"></p><br><br>
+					<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
+				</div>
+			</div>
+		</div>
+	</dialog>
+	<!-- ダイアログを開く処理（<dialog> より下に置く） -->
+	<script>
+		(() => {
+			const contextPath = "${pageContext.request.contextPath}";
+			const dialog = document.getElementById("history-detail-dialog");
+			const closeBtn = document.getElementById("close-history-dialog");
+			const nameEl = document.getElementById("dialog-animal-name");
+			const imgEl = document.getElementById("dialog-animal-img");
+			const descEl = document.getElementById("dialog-animal-desc");
+			const dateEl = document.getElementById("dialog-diagnosed-at");
+
+			const featureMap = {
+					"クマムシ": "無理な背伸びをせず、肩の力を抜いて自分のペースを守れる静かなサバイバー気質。頑張りすぎたあとはしっかり休んでじっくりエネルギーを蓄えるのが得意。芯が強く寝れば大抵のことは何とかなるタイプ。",
+					"ウーパールーパー": "周囲にとげとげしい空気を持ち込まない、やわらかな平和主義者。急かされるより自分のリズムで動くときに本来の魅力が発揮される。予想外の出来事に強い、マイペースで穏やかなタイプ。",
+					"ホシバナモグラ": "繊細な感覚で物事の本質や小さな変化に気づける、職人気質の探求者。にぎやかな場所より落ち着いた環境でこそ集中力を発揮し、一つのことを深く掘り下げるのが得意なタイプ。",
+					"フクロモモンガ": "相手の気配や気持ちの変化にすぐ気づき、自然に寄り添える思いやり派。周囲との調和を大切にでき、誰かと息を合わせて支え合う場面で力を発揮し、気づいたら誰かの支えになっているタイプ。",
+					"パンダ": "細かいことにこだわりすぎず、大きな安心感で場を和ませる癒やし系。素直で、自分の「心地いい」や「好き」を大切にできる、おおらかで自然体な魅力の持ち主。一緒にいる人をリラックスさせるタイプ。",
+					"ラッコ": "楽しい気持ちやワクワクを周囲へ広げるのが得意な、無邪気で愛され上手なムードメーカー。人と関わることでエネルギーが湧きやすく、その場をぱっと明るくする社交性を持っていて、周囲を笑顔にするタイプ。",
+					"オオカミ": "周囲の空気を読みつつも、肝心なところでは自分の判断軸をぶらさない芯のある現実派。人の意見に流されず自分の考えを信じて進める頼もしさを持ちながら、一度懐に入れた相手には情に厚い一面もあるタイプ。",
+					"ミヤマオウム": "未知の領域にも臆せず飛び込める、高い知性と行動力をあわせ持つチャレンジャー。やってみなければわからない面白さにワクワクできる人で、変化や新しい刺激を前向きに楽しめる、エネルギッシュなタイプ。",
+					"マーゲイ": "気になったものにはすっと近づき、自分の目で確かめたくなる身軽なハンター気質。好奇心旺盛で、決まりきった枠よりも「面白そう！」という直感を原動力に動ける柔軟な探検家。思い立ったらすぐ動ける行動派タイプ。",
+					"テングザル": "枠にとらわれない自由な視点と、光るユーモアセンスを秘めた個性派。人とは少し違う切り口やユニークな発想を自然に形にできる、独自のセンスを持っているアーティストタイプ。"
+				};
+			
+			const buttons = document.querySelectorAll(".history-item-btn");
+			console.log("history buttons count:", buttons.length);
+	
+			if (!dialog || !imgEl) {
+				console.log("dialog or imgEl not found");
+				return;
+			}
+	
+			buttons.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					const animalName = (btn.dataset.animalName || "").trim();
+					const imagePath = (btn.dataset.imagePath || "").trim();
+					const description = btn.dataset.description || "";
+					const diagnosedAt = (btn.dataset.diagnosedAt || "").trim();
+
+					// ここでクリックされた btn の animalName を使って【特徴】を表示
+					const featureEl = document.getElementById("dialog-animal-feature");
+					const featureText = featureMap[animalName];
+					if (featureEl) {
+						if (featureText) {
+							featureEl.textContent = "【特徴】" + featureText;
+							featureEl.style.display = "block";
+						} else {
+							featureEl.textContent = "【特徴】未登録（" + animalName + "）";
+							featureEl.style.display = "block";
+						}
+					}
+					
+					console.log("clicked imagePath:", imagePath, "diagnosedAt:", diagnosedAt);
+	
+					if (nameEl) nameEl.textContent = animalName;
+					if (descEl) {
+						descEl.textContent = description;
+						descEl.style.display = description ? "block" : "none";
+					}
+					if (dateEl) {
+						dateEl.textContent = diagnosedAt ? "診断日時：" + diagnosedAt : "";
+						dateEl.style.display = diagnosedAt ? "block" : "none";
+					}
+	
+					if (imagePath) {
+						const cleanPath = imagePath.replace(/^\/?images\/?/, "");
+						imgEl.src = contextPath + "/images/" + cleanPath;
+						imgEl.alt = animalName;
+						imgEl.style.display = "block";
+					} else {
+						imgEl.removeAttribute("src");
+						imgEl.style.display = "none";
+					}
+	
+					if (typeof dialog.showModal === "function") {
+						dialog.showModal();
+					} else {
+						dialog.setAttribute("open", "");
+					}
+				});
+			});
+	
+			closeBtn?.addEventListener("click", () => {
+				dialog.close();
+			});
+	
+			dialog.addEventListener("click", (e) => {
+				if (e.target === dialog) {
+					dialog.close();
+				}
+			});
+		})();
+	</script>
+	<!-- ここまで -->
+	
 </body>
 </html>
