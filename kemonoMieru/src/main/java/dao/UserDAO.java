@@ -43,6 +43,7 @@ public class UserDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
+			throw new RuntimeException(e); // DBエラーをLoginServletに知らせる
 		}
 	}
 
@@ -83,6 +84,7 @@ public class UserDAO {
 
 		} catch (SQLException e) {
 			e.printStackTrace();
+			throw new RuntimeException(e); // DBエラーをLoginServletに知らせる
 		}
 	}
 }
