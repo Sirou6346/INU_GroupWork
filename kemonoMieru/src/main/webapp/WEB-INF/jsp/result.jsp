@@ -232,22 +232,28 @@
 
 				<!-- 割合グラフ（animalStats の上位4種＋その他を自動表示） -->
 				<div class="statistics-area">
-				
+
 					<%-- 全動物の診断回数の合計を計算 --%>
 					<c:set var="totalCount" value="0" />
 					<c:forEach var="stat" items="${animalStats}">
 						<c:set var="totalCount" value="${totalCount + stat.count}" />
 					</c:forEach>
 
-					<p class="sub-heading"> 召喚されたケモノたち
-						<span class="total-count">（総召喚数： <c:out value="${totalCount}" />体）</span>
+					<p class="sub-heading">
+						召喚されたケモノたち <span class="total-count">（総召喚数： <c:out
+								value="${totalCount}" />体）
+						</span>
 					</p>
 
 					<div class="chart-wrapper">
-						<c:set var="p0" value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
-						<c:set var="p1" value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
-						<c:set var="p2" value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
-						<c:set var="p3" value="${not empty animalStats[3] ? animalStats[3].percentage : 0}" />
+						<c:set var="p0"
+							value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
+						<c:set var="p1"
+							value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
+						<c:set var="p2"
+							value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
+						<c:set var="p3"
+							value="${not empty animalStats[3] ? animalStats[3].percentage : 0}" />
 						<c:set var="e1" value="${p0}" />
 						<c:set var="e2" value="${p0 + p1}" />
 						<c:set var="e3" value="${p0 + p1 + p2}" />
@@ -266,48 +272,43 @@
 
 						<ul class="chart-legend">
 							<li class="${m0 ? 'is-current-animal' : ''}">
-							<span class="legend-label">
-							<span class="legend-dot" style="background: #7d3cb5;"></span>
+							<span class="legend-label"> <span class="legend-dot" style="background: #7d3cb5;"></span>
 							<c:out value="${animalStats[0].animalName}" />
-							<c:if test="${m0}"><span class="current-badge">✦</span></c:if>
 							</span>
-							<span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
-							</li>
-							
+							<span class="legend-right"> <span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
+							<span class="current-mark">${m0 ? '✦' : ''}</span>
+							</span></li>
+
 							<li class="${m1 ? 'is-current-animal' : ''}">
-							<span class="legend-label">
-							<span class="legend-dot" style="background: #9b60cc;"></span>
+							<span class="legend-label"> <span class="legend-dot" style="background: #9b60cc;"></span>
 							<c:out value="${animalStats[1].animalName}" />
-							<c:if test="${m1}"><span class="current-badge">✦</span></c:if>
 							</span>
-							<span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
-							</li>
-							
+							<span class="legend-right"> <span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
+							<span class="current-mark">${m1 ? '✦' : ''}</span>
+							</span></li>
+
 							<li class="${m2 ? 'is-current-animal' : ''}">
-							<span class="legend-label">
-							<span class="legend-dot" style="background: #b985e0;"></span>
+							<span class="legend-label"> <span class="legend-dot" style="background: #b985e0;"></span>
 							<c:out value="${animalStats[2].animalName}" />
-							<c:if test="${m2}"><span class="current-badge">✦</span></c:if>
 							</span>
-							<span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
-							</li>
-							
+							<span class="legend-right"> <span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
+							<span class="current-mark">${m2 ? '✦' : ''}</span>
+							</span></li>
+
 							<li class="${m3 ? 'is-current-animal' : ''}">
-							<span class="legend-label">
-							<span class="legend-dot" style="background: #d5b2ef;"></span>
+							<span class="legend-label"> <span class="legend-dot" style="background: #d5b2ef;"></span>
 							<c:out value="${animalStats[3].animalName}" />
-							<c:if test="${m3}"><span class="current-badge">✦</span></c:if>
 							</span>
-							<span><fmt:formatNumber value="${p3}" maxFractionDigits="0" />%</span>
-							</li>
-							
+							<span class="legend-right"> <span><fmt:formatNumber value="${p3}" maxFractionDigits="0" />%</span>
+							<span class="current-mark">${m3 ? '✦' : ''}</span>
+							</span></li>
+
 							<li class="${mOther ? 'is-current-animal' : ''}">
-							<span class="legend-label">
-							<span class="legend-dot" style="background: #efe3f7;"></span> その他
-							<c:if test="${mOther}"><span class="current-badge">✦</span></c:if>
+							<span class="legend-label"> <span class="legend-dot" style="background: #efe3f7;"></span> その他
 							</span>
-							<span><fmt:formatNumber value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span>
-							</li>
+							<span class="legend-right"> <span><fmt:formatNumber value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span>
+							<span class="current-mark">${mOther ? '✦' : ''}</span>
+							</span></li>
 							
 						</ul>
 					</div>
@@ -468,25 +469,6 @@
 
 	<!-- 前田編集中 -->
 	<dialog id="history-detail-dialog" class="animal-dialog">
-<<<<<<< HEAD
-		<span class="corner-star tl" aria-hidden="true">✦</span>
-		<span class="corner-star tr" aria-hidden="true">✦</span>
-		<span class="corner-star bl" aria-hidden="true">✦</span>
-		<span class="corner-star br" aria-hidden="true">✦</span>
-		<div class="dialog-inner">
-			<button type="button" id="close-history-dialog" class="dialog-close" aria-label="閉じる">✕</button>
-			<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
-			<div class="dialog-layout">
-				<div class="dialog-left">
-					<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
-				</div>
-				<div class="dialog-right">
-					<div class="dialog-animal-name-box">
-						<h3 id="dialog-animal-name" class="dialog-animal-name"></h3>
-					</div>
-					<p id="dialog-animal-desc" class="dialog-animal-desc"></p>
-					<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
-=======
 	<div class="dialog-inner">
 		<button type="button" id="close-history-dialog" class="dialog-close"
 			aria-label="閉じる">✕</button>
@@ -503,7 +485,6 @@
 					<br>
 					<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
 					<br> <br>
->>>>>>> branch 'main' of https://github.com/Okada0102/KEMONOMIERU.git
 					<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
 				</div>
 			</div>
@@ -564,15 +545,13 @@
 					console.log("clicked imagePath:", imagePath, "diagnosedAt:", diagnosedAt);
 	
 					if (nameEl) nameEl.textContent = animalName;
-					
 					if (descEl) {
-						descEl.textContent = description.replaceAll("。", "。\n").trim();
+						descEl.textContent = description;
 						descEl.style.display = description ? "block" : "none";
 					}
 					if (dateEl) {
-						const formattedDate = diagnosedAt ? diagnosedAt.replace("T", " ").slice(0, 16) : "";
-						dateEl.textContent = formattedDate ? "診断日時：" + formattedDate : "";
-						dateEl.style.display = formattedDate ? "block" : "none";
+						dateEl.textContent = diagnosedAt ? "診断日時：" + diagnosedAt : "";
+						dateEl.style.display = diagnosedAt ? "block" : "none";
 					}
 	
 					if (imagePath) {

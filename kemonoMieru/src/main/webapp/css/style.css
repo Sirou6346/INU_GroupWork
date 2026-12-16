@@ -744,6 +744,36 @@ vertical-align: middle;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
 }
 
+/* 「召喚されたケモノたち」横の累計回数 */
+.total-count {
+    font-size: 13.5px;
+    font-weight: normal;
+    color: #d8be85;
+    letter-spacing: 1px;
+}
+
+/* 今回の動物に該当する行の強調 */
+.chart-legend li.is-current-animal {
+    color: #f5d99b;
+    font-weight: bold;
+}
+
+/* パーセントと右端マークを並べる枠 */
+.legend-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* パーセントの右側に添える控えめなゴールドの星 */
+.current-mark {
+    display: inline-block;
+    width: 16px;
+    text-align: center;
+    color: #f5d99b;
+    font-size: 13px;
+}
+
 /*前田追記中*/
 
 /* =================================
