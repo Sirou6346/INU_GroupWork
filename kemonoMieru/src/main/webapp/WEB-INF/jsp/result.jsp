@@ -85,26 +85,25 @@
 								</span>
 							</div>
 						</c:forEach> --%>
-						
+
 						<!-- 診断一覧をクリックすると過去の結果の詳細がダイアログで出るようにする -->
 						<c:forEach var="history" items="${historyList}" begin="0" end="5">
-						    <button type="button"
-						        class="history-item history-item-btn"
-						        data-animal-name="<c:out value='${history.animalName}'/>"
-						        data-image-path="<c:out value='${history.imagePath}'/>"
-						        data-description="<c:out value='${history.description}'/>"
-						        data-diagnosed-at="<c:out value='${history.diagnosedAt}'/>">
-						        🐾  
-						        <c:out value="${history.animalName}" />
-						
-						        <span class="history-date">
-						            (<c:out value="${history.diagnosedAt.toLocalDate()}"/>
-						            <c:out value="${history.diagnosedAt.toLocalTime().toString().substring(0, 5)}"/>)
-						        </span>
-						    </button>
+							<button type="button" class="history-item history-item-btn"
+								data-animal-name="<c:out value='${history.animalName}'/>"
+								data-image-path="<c:out value='${history.imagePath}'/>"
+								data-description="<c:out value='${history.description}'/>"
+								data-diagnosed-at="<c:out value='${history.diagnosedAt}'/>">
+								🐾
+								<c:out value="${history.animalName}" />
+
+								<span class="history-date"> (<c:out
+										value="${history.diagnosedAt.toLocalDate()}" /> <c:out
+										value="${history.diagnosedAt.toLocalTime().toString().substring(0, 5)}" />)
+								</span>
+							</button>
 						</c:forEach>
 						<!-- ここまで -->
-						
+
 					</div>
 				</div>
 			</div>
@@ -233,44 +232,83 @@
 
 				<!-- 割合グラフ（animalStats の上位4種＋その他を自動表示） -->
 				<div class="statistics-area">
-					<p class="sub-heading">召喚されたケモノたち</p>
+				
+					<%-- 全動物の診断回数の合計を計算 --%>
+					<c:set var="totalCount" value="0" />
+					<c:forEach var="stat" items="${animalStats}">
+						<c:set var="totalCount" value="${totalCount + stat.count}" />
+					</c:forEach>
+
+					<p class="sub-heading"> 召喚されたケモノたち
+						<span class="total-count">（累計 <c:out value="${totalCount}" />回）</span>
+					</p>
+
 					<div class="chart-wrapper">
-						<c:set var="p0"
-							value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
-						<c:set var="p1"
-							value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
-						<c:set var="p2"
-							value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
-						<c:set var="p3"
-							value="${not empty animalStats[3] ? animalStats[3].percentage : 0}" />
+						<c:set var="p0" value="${not empty animalStats[0] ? animalStats[0].percentage : 0}" />
+						<c:set var="p1" value="${not empty animalStats[1] ? animalStats[1].percentage : 0}" />
+						<c:set var="p2" value="${not empty animalStats[2] ? animalStats[2].percentage : 0}" />
+						<c:set var="p3" value="${not empty animalStats[3] ? animalStats[3].percentage : 0}" />
 						<c:set var="e1" value="${p0}" />
 						<c:set var="e2" value="${p0 + p1}" />
 						<c:set var="e3" value="${p0 + p1 + p2}" />
 						<c:set var="e4" value="${p0 + p1 + p2 + p3}" />
 
+						<%-- 今回の動物が上位4種のどれかに一致するかを判定 --%>
+						<c:set var="cur" value="${resultDiagnosis.animalName}" />
+						<c:set var="m0" value="${animalStats[0].animalName == cur}" />
+						<c:set var="m1" value="${animalStats[1].animalName == cur}" />
+						<c:set var="m2" value="${animalStats[2].animalName == cur}" />
+						<c:set var="m3" value="${animalStats[3].animalName == cur}" />
+						<c:set var="mOther" value="${not (m0 or m1 or m2 or m3)}" />
+
 						<div class="chart"
 							style="background: conic-gradient(#7d3cb5 0% ${e1}%, #9b60cc ${e1}% ${e2}%, #b985e0 ${e2}% ${e3}%, #d5b2ef ${e3}% ${e4}%, #efe3f7 ${e4}% 100%);"></div>
 
 						<ul class="chart-legend">
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #7d3cb5;"></span> <c:out
-										value="${animalStats[0].animalName}" /></span><span><fmt:formatNumber
-										value="${p0}" maxFractionDigits="0" />%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #9b60cc;"></span> <c:out
-										value="${animalStats[1].animalName}" /></span><span><fmt:formatNumber
-										value="${p1}" maxFractionDigits="0" />%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #b985e0;"></span> <c:out
-										value="${animalStats[2].animalName}" /></span><span><fmt:formatNumber
-										value="${p2}" maxFractionDigits="0" />%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #d5b2ef;"></span> <c:out
-										value="${animalStats[3].animalName}" /></span><span><fmt:formatNumber
-										value="${p3}" maxFractionDigits="0" />%</span></li>
-							<li><span class="legend-label"><span
-									class="legend-dot" style="background: #efe3f7;"></span>その他</span><span><fmt:formatNumber
-										value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span></li>
+							<li class="${m0 ? 'is-current-animal' : ''}">
+							<span class="legend-label">
+							<span class="legend-dot" style="background: #7d3cb5;"></span>
+							<c:out value="${animalStats[0].animalName}" />
+							<c:if test="${m0}"><span class="current-badge">✦</span></c:if>
+							</span>
+							<span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
+							</li>
+							
+							<li class="${m1 ? 'is-current-animal' : ''}">
+							<span class="legend-label">
+							<span class="legend-dot" style="background: #9b60cc;"></span>
+							<c:out value="${animalStats[1].animalName}" />
+							<c:if test="${m1}"><span class="current-badge">✦</span></c:if>
+							</span>
+							<span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
+							</li>
+							
+							<li class="${m2 ? 'is-current-animal' : ''}">
+							<span class="legend-label">
+							<span class="legend-dot" style="background: #b985e0;"></span>
+							<c:out value="${animalStats[2].animalName}" />
+							<c:if test="${m2}"><span class="current-badge">✦</span></c:if>
+							</span>
+							<span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
+							</li>
+							
+							<li class="${m3 ? 'is-current-animal' : ''}">
+							<span class="legend-label">
+							<span class="legend-dot" style="background: #d5b2ef;"></span>
+							<c:out value="${animalStats[3].animalName}" />
+							<c:if test="${m3}"><span class="current-badge">✦</span></c:if>
+							</span>
+							<span><fmt:formatNumber value="${p3}" maxFractionDigits="0" />%</span>
+							</li>
+							
+							<li class="${mOther ? 'is-current-animal' : ''}">
+							<span class="legend-label">
+							<span class="legend-dot" style="background: #efe3f7;"></span> その他
+							<c:if test="${mOther}"><span class="current-badge">✦</span></c:if>
+							</span>
+							<span><fmt:formatNumber value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span>
+							</li>
+							
 						</ul>
 					</div>
 				</div>
@@ -427,21 +465,25 @@
 			updateButton();
 		})();
 	</script>
-	
+
 	<!-- 前田編集中 -->
 	<dialog id="history-detail-dialog" class="animal-dialog">
-		<div class="dialog-inner">
-			<button type="button" id="close-history-dialog" class="dialog-close" aria-label="閉じる">✕</button>
-			<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
-			<div class="dialog-layout">
-				<div class="dialog-left">
-					<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
-				</div>
-				<div class="dialog-right">
-					<div class="animal-name-box-sub">
-					<h3 id="dialog-animal-name" class="dialog-animal-name"></h3><br>
-					<p id="dialog-animal-desc" class="dialog-animal-desc"></p><br>
-					<p id="dialog-animal-feature" class="dialog-animal-feature"></p><br><br>
+	<div class="dialog-inner">
+		<button type="button" id="close-history-dialog" class="dialog-close"
+			aria-label="閉じる">✕</button>
+		<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
+		<div class="dialog-layout">
+			<div class="dialog-left">
+				<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
+			</div>
+			<div class="dialog-right">
+				<div class="animal-name-box-sub">
+					<h3 id="dialog-animal-name" class="dialog-animal-name"></h3>
+					<br>
+					<p id="dialog-animal-desc" class="dialog-animal-desc"></p>
+					<br>
+					<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
+					<br> <br>
 					<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
 				</div>
 			</div>
@@ -541,6 +583,6 @@
 		})();
 	</script>
 	<!-- ここまで -->
-	
+
 </body>
 </html>
