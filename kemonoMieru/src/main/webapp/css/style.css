@@ -1,11 +1,5 @@
 @charset "UTF-8";
 
-
-
-/*全員でデザイン・レイアウト調整予定*/
-
-
-
 /* =========================================
    全画面 共通設定
 ========================================= */
@@ -46,7 +40,7 @@ body.result-body {
         0 0 10px rgba(245, 217, 155, 0.8),
         0 0 22px #a66bd1;
 }
-
+/* タイトル下の装飾ライン */
 .title-divider {
 	width: 100%;
     display: flex;
@@ -57,7 +51,7 @@ body.result-body {
     color: #c5a15b;
     font-size: 13px;
 }
-
+/* 左右の線 */
 .title-divider::before,
 .title-divider::after {
     content: "";
@@ -79,6 +73,7 @@ body.result-body {
     }
 }
 
+/* ログイン枠全体の設定 */
 .login-container {
 max-width: 680px;
 width: calc(100% - 32px);
@@ -521,6 +516,7 @@ body.top-page {
 	padding-left: 8px;
 }
 
+/* 左右2列のレイアウト */
 .result-grid {
     display: grid;
     grid-template-columns: 1fr 1.35fr;
@@ -528,6 +524,7 @@ body.top-page {
     align-items: start;
 }
 
+/* 左側（画像と履歴） */
 .result-left {
     display: flex;
     flex-direction: column;
@@ -569,6 +566,7 @@ body.top-page {
     margin: 0 0 12px;
 }
 
+/* 履歴の配置(3×2) */
 .history-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -577,6 +575,7 @@ body.top-page {
     text-align: left;
 }
 
+/* 個々の履歴 */
 .history-item {
     background: rgba(35, 19, 54, 0.65);
     border: 1px solid rgba(197, 161, 91, 0.35);
@@ -593,6 +592,7 @@ body.top-page {
     color: #d8be85;
 }
 
+/* 右側（動物名と特徴文） */
 .result-right {
     display: flex;
     flex-direction: column;
@@ -628,7 +628,7 @@ body.top-page {
     letter-spacing: 4px;
     margin: 0;
 }
-
+/* 性格・特徴の説明文 */
 .animal-feature {
     text-align: center;
     line-height: 2.1;
@@ -640,6 +640,7 @@ body.top-page {
 	text-wrap: pretty;
 }
 
+/* 右側下部：統計円グラフとボタン */
 .statistics-area {
     background: rgba(16, 9, 28, 0.85);
     border: 1.5px solid #c5a15b;
@@ -656,6 +657,7 @@ body.top-page {
     margin-top: 8px;
 }
 
+/* 円グラフ本体 */
 .chart {
     width: 140px;
     height: 140px;
@@ -727,6 +729,7 @@ body.top-page {
     border-color: #f5d99b;
 }
 
+/* 装飾アイコン */
 .deco-icon {
 color: #f5d99b;
 font-size: 16px;
@@ -736,6 +739,7 @@ text-shadow: 0 0 8px rgba(245, 217, 155, 0.8), 0 0 14px #a66bd1;
 vertical-align: middle;
 }
 
+/* 星のエンブレム　*/
 .star-emblem {
     width: 24px;
     height: 24px;
@@ -773,8 +777,6 @@ vertical-align: middle;
     color: #f5d99b;
     font-size: 13px;
 }
-
-/*前田追記中*/
 
 /* =================================
    タロットカード演出（1枚目風 星雲・金枠・目＋滑らか縮小＆全体光）
