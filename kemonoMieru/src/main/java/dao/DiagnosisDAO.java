@@ -86,7 +86,7 @@ public class DiagnosisDAO {
 			throw new IllegalStateException("JDBCドライバを読み込めませんでした");
 		}
 
-		String sql = "SELECT ANIMAL_ID FROM ANIMALS WHERE TOTAL_SCORE = ?";
+		String sql = "SELECT ANIMAL_ID FROM animals WHERE TOTAL_SCORE = ?";
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
 				PreparedStatement pStmt = conn.prepareStatement(sql)) {
 			pStmt.setInt(1, totalScore);
@@ -110,7 +110,7 @@ public class DiagnosisDAO {
 			throw new IllegalStateException("JDBCドライバを読み込めませんでした");
 		}
 
-		String sql = "INSERT INTO DIAGNOSIS ("
+		String sql = "INSERT INTO diagnosis ("
 				+ "USER_ID, ANIMAL_ID, "
 				+ "ANSWER1, ANSWER2, ANSWER3, "
 				+ "SCORE1, SCORE2, SCORE3, "
@@ -185,8 +185,8 @@ public class DiagnosisDAO {
 				+ "d.SCORE1, d.SCORE2, d.SCORE3, "
 				+ "d.TOTAL_SCORE, d.DIAGNOSED_AT, "
 				+ "a.ANIMAL_NAME, a.DESCRIPTION, a.IMAGE_PATH "
-				+ "FROM DIAGNOSIS d "
-				+ "INNER JOIN ANIMALS a ON d.ANIMAL_ID = a.ANIMAL_ID "
+				+ "FROM diagnosis d "
+				+ "INNER JOIN animals a ON d.ANIMAL_ID = a.ANIMAL_ID "
 				+ "WHERE d.DIAGNOSIS_ID = ?";
 
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
@@ -220,8 +220,8 @@ public class DiagnosisDAO {
 				+ "d.SCORE1, d.SCORE2, d.SCORE3, "
 				+ "d.TOTAL_SCORE, d.DIAGNOSED_AT, "
 				+ "a.ANIMAL_NAME, a.DESCRIPTION, a.IMAGE_PATH "
-				+ "FROM DIAGNOSIS d "
-				+ "INNER JOIN ANIMALS a ON d.ANIMAL_ID = a.ANIMAL_ID "
+				+ "FROM diagnosis d "
+				+ "INNER JOIN animals a ON d.ANIMAL_ID = a.ANIMAL_ID "
 				+ "WHERE d.USER_ID = ? "
 				+ "ORDER BY d.DIAGNOSED_AT DESC, d.DIAGNOSIS_ID DESC";
 
@@ -253,8 +253,8 @@ public class DiagnosisDAO {
 		List<AnimalTrend> trends = new ArrayList<AnimalTrend>();
 		String sql = "SELECT a.ANIMAL_ID, a.ANIMAL_NAME, a.IMAGE_PATH, a.TOTAL_SCORE, "
 				+ "COUNT(d.DIAGNOSIS_ID) AS DIAG_COUNT "
-				+ "FROM ANIMALS a "
-				+ "LEFT JOIN DIAGNOSIS d ON a.ANIMAL_ID = d.ANIMAL_ID "
+				+ "FROM animals a "
+				+ "LEFT JOIN diagnosis d ON a.ANIMAL_ID = d.ANIMAL_ID "
 				+ "GROUP BY a.ANIMAL_ID, a.ANIMAL_NAME, a.IMAGE_PATH, a.TOTAL_SCORE "
 				+ "ORDER BY a.TOTAL_SCORE ASC, a.ANIMAL_ID ASC";
 

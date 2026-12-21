@@ -22,8 +22,8 @@ public class AnimalDAO {
 		Animal animal = null;
 
 		String sql = "SELECT ANIMAL_ID, ANIMAL_NAME, DESCRIPTION, IMAGE_PATH, TOTAL_SCORE "
-				   + "FROM ANIMALS "
-				   + "WHERE TOTAL_SCORE = ?";
+		           + "FROM animals "
+		           + "WHERE TOTAL_SCORE = ?";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -59,8 +59,8 @@ public class AnimalDAO {
 		List<Animal> animalList = new ArrayList<>();
 
 		String sql = "SELECT ANIMAL_ID, ANIMAL_NAME, DESCRIPTION, IMAGE_PATH, TOTAL_SCORE "
-				   + "FROM ANIMALS "
-				   + "ORDER BY TOTAL_SCORE ASC";
+		           + "FROM animals "
+		           + "ORDER BY TOTAL_SCORE ASC";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");

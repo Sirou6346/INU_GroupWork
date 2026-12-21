@@ -20,7 +20,7 @@ public class QuestionDAO {
 	public List<Question> findAllQuestions() {
 		List<Question> questionList = new ArrayList<>();
 
-		String sql = "SELECT QUESTION_ID, QUESTION_TEXT FROM QUESTIONS ORDER BY QUESTION_ID ASC LIMIT 3";
+		String sql = "SELECT QUESTION_ID, QUESTION_TEXT FROM questions ORDER BY QUESTION_ID ASC LIMIT 3";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
