@@ -88,6 +88,7 @@
 				<input type="submit" value="ログイン" class="login-button">
 			</div>
 		</form>
+		<p>version1.01</p>
 	</div>
 
 	<audio id="bgm"
