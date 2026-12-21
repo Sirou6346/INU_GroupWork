@@ -12,8 +12,8 @@ import model.Animal;
 
 public class AnimalDAO {
 	// チームのDB環境に合わせて統一
-	// private static final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
-	private static final String JDBC_URL = "jdbc:mysql://192.168.1.28/keg_db";
+	private static final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
+	// private static final String JDBC_URL = "jdbc:mysql://192.168.1.28/keg_db";
 	private static final String DB_USER = "keg_user";
 	private static final String DB_PASS = "keg_pass";
 

@@ -72,8 +72,8 @@ public class DiagnosisDAO {
 	}
 
 	// データベース接続に使用する情報
-	// private final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
-	private static final String JDBC_URL = "jdbc:mysql://192.168.1.28/keg_db";
+	private final String JDBC_URL = "jdbc:mysql://localhost/keg_db";
+	// private static final String JDBC_URL = "jdbc:mysql://192.168.1.28/keg_db";
 	private final String DB_USER = "keg_user";
 	private final String DB_PASS = "keg_pass";
 
