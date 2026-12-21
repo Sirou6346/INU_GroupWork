@@ -35,7 +35,7 @@ public class DiagnosisServlet extends HttpServlet {
 			userId = (Integer) userObj;
 		} else {
 			try {
-						userId = Integer.parseInt(userObj.toString());
+				userId = Integer.parseInt(userObj.toString());
 			} catch (NumberFormatException e) {
 				response.sendRedirect(request.getContextPath() + "/LoginServlet");
 				return;
