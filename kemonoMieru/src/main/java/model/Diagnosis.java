@@ -5,42 +5,42 @@ import java.time.LocalDateTime;
 
 public class Diagnosis implements Serializable {
 	private static final long serialVersionUID = 1l;
-	
+
 	// --- DIAGNOSIS テーブル基本項目 ---
-    private long diagnosisId;
-    private int userId;
-    private int animalId;
-    private String answer1;
-    private String answer2;
-    private String answer3;
-    private int score1;
-    private int score2;
-    private int score3;
-    private int totalScore;
-    private LocalDateTime diagnosedAt;
-    
-    // --- ANIMALS テーブル結合・画面表示用項目（結果・履歴一覧表示用） ---
-    private String animalName;
-    private String description;
-    private String imagePath;
-    
-    public Diagnosis() {
-    }
-    
-    // 新規保存用コンストラクタ
-    public Diagnosis(int userId, int animalId,
-    		String answer1, String answer2, String answer3,
-    		int score1, int score2, int score3, int totalScore) {
-    	this.userId = userId;
-    	this.animalId = animalId;
-    	this.answer1 = answer1;
-        this.answer2 = answer2;
-        this.answer3 = answer3;
-        this.score1 = score1;
-        this.score2 = score2;
-        this.score3 = score3;
-        this.totalScore = totalScore;
-    }
+	private long diagnosisId;
+	private int userId;
+	private int animalId;
+	private String answer1;
+	private String answer2;
+	private String answer3;
+	private int score1;
+	private int score2;
+	private int score3;
+	private int totalScore;
+	private LocalDateTime diagnosedAt;
+
+	// --- ANIMALS テーブル結合・画面表示用項目（結果・履歴一覧表示用） ---
+	private String animalName;
+	private String description;
+	private String imagePath;
+
+	public Diagnosis() {
+	}
+
+	// 新規保存用コンストラクタ
+	public Diagnosis(int userId, int animalId,
+			String answer1, String answer2, String answer3,
+			int score1, int score2, int score3, int totalScore) {
+		this.userId = userId;
+		this.animalId = animalId;
+		this.answer1 = answer1;
+		this.answer2 = answer2;
+		this.answer3 = answer3;
+		this.score1 = score1;
+		this.score2 = score2;
+		this.score3 = score3;
+		this.totalScore = totalScore;
+	}
 
 	public long getDiagnosisId() {
 		return diagnosisId;
@@ -153,5 +153,5 @@ public class Diagnosis implements Serializable {
 	public void setImagePath(String imagePath) {
 		this.imagePath = imagePath;
 	}
-    
+
 }
