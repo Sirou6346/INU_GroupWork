@@ -271,45 +271,50 @@
 							style="background: conic-gradient(#7d3cb5 0% ${e1}%, #9b60cc ${e1}% ${e2}%, #b985e0 ${e2}% ${e3}%, #d5b2ef ${e3}% ${e4}%, #efe3f7 ${e4}% 100%);"></div>
 
 						<ul class="chart-legend">
-							<li class="${m0 ? 'is-current-animal' : ''}">
-							<span class="legend-label"> <span class="legend-dot" style="background: #7d3cb5;"></span>
-							<c:out value="${animalStats[0].animalName}" />
-							</span>
-							<span class="legend-right"> <span><fmt:formatNumber value="${p0}" maxFractionDigits="0" />%</span>
-							<span class="current-mark">${m0 ? '✦' : ''}</span>
+							<li class="${m0 ? 'is-current-animal' : ''}"><span
+								class="legend-label"> <span class="legend-dot"
+									style="background: #7d3cb5;"></span> <c:out
+										value="${animalStats[0].animalName}" />
+							</span> <span class="legend-right"> <span><fmt:formatNumber
+											value="${p0}" maxFractionDigits="0" />%</span> <span
+									class="current-mark">${m0 ? '✦' : ''}</span>
 							</span></li>
 
-							<li class="${m1 ? 'is-current-animal' : ''}">
-							<span class="legend-label"> <span class="legend-dot" style="background: #9b60cc;"></span>
-							<c:out value="${animalStats[1].animalName}" />
-							</span>
-							<span class="legend-right"> <span><fmt:formatNumber value="${p1}" maxFractionDigits="0" />%</span>
-							<span class="current-mark">${m1 ? '✦' : ''}</span>
+							<li class="${m1 ? 'is-current-animal' : ''}"><span
+								class="legend-label"> <span class="legend-dot"
+									style="background: #9b60cc;"></span> <c:out
+										value="${animalStats[1].animalName}" />
+							</span> <span class="legend-right"> <span><fmt:formatNumber
+											value="${p1}" maxFractionDigits="0" />%</span> <span
+									class="current-mark">${m1 ? '✦' : ''}</span>
 							</span></li>
 
-							<li class="${m2 ? 'is-current-animal' : ''}">
-							<span class="legend-label"> <span class="legend-dot" style="background: #b985e0;"></span>
-							<c:out value="${animalStats[2].animalName}" />
-							</span>
-							<span class="legend-right"> <span><fmt:formatNumber value="${p2}" maxFractionDigits="0" />%</span>
-							<span class="current-mark">${m2 ? '✦' : ''}</span>
+							<li class="${m2 ? 'is-current-animal' : ''}"><span
+								class="legend-label"> <span class="legend-dot"
+									style="background: #b985e0;"></span> <c:out
+										value="${animalStats[2].animalName}" />
+							</span> <span class="legend-right"> <span><fmt:formatNumber
+											value="${p2}" maxFractionDigits="0" />%</span> <span
+									class="current-mark">${m2 ? '✦' : ''}</span>
 							</span></li>
 
-							<li class="${m3 ? 'is-current-animal' : ''}">
-							<span class="legend-label"> <span class="legend-dot" style="background: #d5b2ef;"></span>
-							<c:out value="${animalStats[3].animalName}" />
-							</span>
-							<span class="legend-right"> <span><fmt:formatNumber value="${p3}" maxFractionDigits="0" />%</span>
-							<span class="current-mark">${m3 ? '✦' : ''}</span>
+							<li class="${m3 ? 'is-current-animal' : ''}"><span
+								class="legend-label"> <span class="legend-dot"
+									style="background: #d5b2ef;"></span> <c:out
+										value="${animalStats[3].animalName}" />
+							</span> <span class="legend-right"> <span><fmt:formatNumber
+											value="${p3}" maxFractionDigits="0" />%</span> <span
+									class="current-mark">${m3 ? '✦' : ''}</span>
 							</span></li>
 
-							<li class="${mOther ? 'is-current-animal' : ''}">
-							<span class="legend-label"> <span class="legend-dot" style="background: #efe3f7;"></span> その他
-							</span>
-							<span class="legend-right"> <span><fmt:formatNumber value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span>
-							<span class="current-mark">${mOther ? '✦' : ''}</span>
+							<li class="${mOther ? 'is-current-animal' : ''}"><span
+								class="legend-label"> <span class="legend-dot"
+									style="background: #efe3f7;"></span> その他
+							</span> <span class="legend-right"> <span><fmt:formatNumber
+											value="${100 - e4 > 0 ? 100 - e4 : 0}" maxFractionDigits="0" />%</span>
+									<span class="current-mark">${mOther ? '✦' : ''}</span>
 							</span></li>
-							
+
 						</ul>
 					</div>
 				</div>
@@ -467,15 +472,16 @@
 		})();
 	</script>
 
-	<dialog id="history-detail-dialog" class="animal-dialog">
-		<span class="corner-star tl" aria-hidden="true">✦</span>
-		<span class="corner-star tr" aria-hidden="true">✦</span>
-		<span class="corner-star bl" aria-hidden="true">✦</span>
-		<span class="corner-star br" aria-hidden="true">✦</span>
+	<dialog id="history-detail-dialog" class="animal-dialog"> <span
+		class="corner-star tl" aria-hidden="true">✦</span> <span
+		class="corner-star tr" aria-hidden="true">✦</span> <span
+		class="corner-star bl" aria-hidden="true">✦</span> <span
+		class="corner-star br" aria-hidden="true">✦</span>
 	<div class="dialog-inner">
 		<button type="button" id="close-history-dialog" class="dialog-close"
 			aria-label="閉じる">✕</button>
-		<p class="dialog-sub">✦ 過去の診断結果 ✦</p><br>
+		<p class="dialog-sub">✦ 過去の診断結果 ✦</p>
+		<br>
 		<div class="dialog-layout">
 			<div class="dialog-left">
 				<img id="dialog-animal-img" src="" alt="" class="dialog-animal-img">
@@ -484,14 +490,14 @@
 				<div class="dialog-animal-name-box">
 					<h3 id="dialog-animal-name" class="dialog-animal-name"></h3>
 				</div>
-					<p id="dialog-animal-desc" class="dialog-animal-desc"></p>
-					<br>
-					<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
-					<br>
-					<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
-				</div>
+				<p id="dialog-animal-desc" class="dialog-animal-desc"></p>
+				<br>
+				<p id="dialog-animal-feature" class="dialog-animal-feature"></p>
+				<br>
+				<p id="dialog-diagnosed-at" class="dialog-diagnosed-at"></p>
 			</div>
 		</div>
+	</div>
 	</dialog>
 	<!-- ダイアログを開く処理（<dialog> より下に置く） -->
 	<script>

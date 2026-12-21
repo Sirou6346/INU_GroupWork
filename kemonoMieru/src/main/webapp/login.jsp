@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,61 +9,49 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap"
+	rel="stylesheet">
 
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body class="login-body">
 
 	<!-- 煙の変形フィルター -->
-	<svg class="smoke-svg-defs"
-	     xmlns="http://www.w3.org/2000/svg">
-	    <filter id="smokeWobble"
-	            x="-20%" y="-20%"
-	            width="140%" height="140%">
+	<svg class="smoke-svg-defs" xmlns="http://www.w3.org/2000/svg">
+	    <filter id="smokeWobble" x="-20%" y="-20%" width="140%"
+			height="140%">
 	
-	        <feTurbulence
-	            type="fractalNoise"
-	            baseFrequency="0.008 0.015"
-	            numOctaves="2"
-	            seed="7"
-	            result="noise">
+	        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.015"
+			numOctaves="2" seed="7" result="noise">
 	
-	            <animate
-	                attributeName="baseFrequency"
-	                values="0.007 0.013;0.012 0.021;0.007 0.013"
-	                dur="28s"
-	                repeatCount="indefinite"/>
+	            <animate attributeName="baseFrequency"
+			values="0.007 0.013;0.012 0.021;0.007 0.013" dur="28s"
+			repeatCount="indefinite" />
 	        </feTurbulence>
 	
-	        <feDisplacementMap
-	            in="SourceGraphic"
-	            in2="noise"
-	            scale="28"
-	            xChannelSelector="R"
-	            yChannelSelector="G">
+	        <feDisplacementMap in="SourceGraphic" in2="noise" scale="28"
+			xChannelSelector="R" yChannelSelector="G">
 	
-	            <animate
-	                attributeName="scale"
-	                values="18;38;18"
-	                dur="24s"
-	                repeatCount="indefinite"/>
+	            <animate attributeName="scale" values="18;38;18" dur="24s"
+			repeatCount="indefinite" />
 	        </feDisplacementMap>
 	    </filter>
 	</svg>
 
 	<!-- 動く煙 -->
 	<div class="smoke-motion">
-	
-	    <img class="smoke-layer smoke-left"
-	         src="${pageContext.request.contextPath}/images/mist-left.png">
-	
-	    <img class="smoke-layer smoke-right"
-	         src="${pageContext.request.contextPath}/images/mist-right.png">
-	
-	    <img class="smoke-layer smoke-bottom"
-	         src="${pageContext.request.contextPath}/images/mist-bottom.png">
-	
+
+		<img class="smoke-layer smoke-left"
+			src="${pageContext.request.contextPath}/images/mist-left.png">
+
+		<img class="smoke-layer smoke-right"
+			src="${pageContext.request.contextPath}/images/mist-right.png">
+
+		<img class="smoke-layer smoke-bottom"
+			src="${pageContext.request.contextPath}/images/mist-bottom.png">
+
 	</div>
 
 	<div class="login-container">
@@ -73,26 +61,26 @@
 
 		<form action="LoginServlet" method="post" class="login-form">
 			<div class="login-group">
-				<label for="name">ログインID</label>
-				<input type="text" id="name" name="name" maxlength="10" class="login-input">
+				<label for="name">ログインID</label> <input type="text" id="name"
+					name="name" maxlength="10" class="login-input">
 			</div>
 
 			<div class="login-group">
-				<label for="pass">パスワード</label>
-				<input type="password" id="pass" name="pass" maxlength="4" class="login-input">
+				<label for="pass">パスワード</label> <input type="password" id="pass"
+					name="pass" maxlength="4" class="login-input">
 			</div>
 
 			<!-- ログインIDが入力されていない場合のみ表示される -->
 			<c:if test="${not empty errormsg}">
 				<div class="login-error">
-					<c:out value="${errormsg}"/>
+					<c:out value="${errormsg}" />
 				</div>
 			</c:if>
 
 			<!-- パスワードが一致しない場合のみ表示される -->
 			<c:if test="${not empty errmsg}">
 				<div class="login-error">
-					<c:out value="${errmsg}"/>
+					<c:out value="${errmsg}" />
 				</div>
 			</c:if>
 
@@ -103,10 +91,11 @@
 	</div>
 
 	<audio id="bgm"
-		src="${pageContext.request.contextPath}/audio/双子の秘密.mp3"
-		loop preload="auto"></audio>
+		src="${pageContext.request.contextPath}/audio/双子の秘密.mp3" loop
+		preload="auto"></audio>
 	<button type="button" id="bgm-toggle"
-		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪ BGM</button>
+		style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">♪
+		BGM</button>
 
 	<script>
 		(() => {
