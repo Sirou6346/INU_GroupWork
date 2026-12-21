@@ -22,8 +22,8 @@ public class AnimalDAO {
 		Animal animal = null;
 
 		String sql = "SELECT ANIMAL_ID, ANIMAL_NAME, DESCRIPTION, IMAGE_PATH, TOTAL_SCORE "
-		           + "FROM animals "
-		           + "WHERE TOTAL_SCORE = ?";
+				+ "FROM animals "
+				+ "WHERE TOTAL_SCORE = ?";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -32,7 +32,7 @@ public class AnimalDAO {
 		}
 
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
-			 PreparedStatement stmt = conn.prepareStatement(sql)) {
+				PreparedStatement stmt = conn.prepareStatement(sql)) {
 
 			stmt.setInt(1, totalScore);
 
@@ -59,8 +59,8 @@ public class AnimalDAO {
 		List<Animal> animalList = new ArrayList<>();
 
 		String sql = "SELECT ANIMAL_ID, ANIMAL_NAME, DESCRIPTION, IMAGE_PATH, TOTAL_SCORE "
-		           + "FROM animals "
-		           + "ORDER BY TOTAL_SCORE ASC";
+				+ "FROM animals "
+				+ "ORDER BY TOTAL_SCORE ASC";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -69,8 +69,8 @@ public class AnimalDAO {
 		}
 
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
-			 PreparedStatement stmt = conn.prepareStatement(sql);
-			 ResultSet rs = stmt.executeQuery()) {
+				PreparedStatement stmt = conn.prepareStatement(sql);
+				ResultSet rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
 				Animal animal = new Animal();

@@ -21,9 +21,9 @@ public class ChoiceDAO {
 		List<Choice> choiceList = new ArrayList<>();
 
 		String sql = "SELECT CHOICE_ID, QUESTION_ID, CHOICE_CODE, CHOICE_TEXT, SCORE "
-		           + "FROM choices "
-		           + "WHERE QUESTION_ID = ? "
-		           + "ORDER BY CHOICE_CODE ASC";
+				+ "FROM choices "
+				+ "WHERE QUESTION_ID = ? "
+				+ "ORDER BY CHOICE_CODE ASC";
 
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
@@ -32,7 +32,7 @@ public class ChoiceDAO {
 		}
 
 		try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
-			 PreparedStatement stmt = conn.prepareStatement(sql)) {
+				PreparedStatement stmt = conn.prepareStatement(sql)) {
 
 			stmt.setInt(1, questionId);
 
