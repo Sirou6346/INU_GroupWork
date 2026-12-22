@@ -1,0 +1,1 @@
+create_tables.sqlを実行した後に、insert_data.sqlを実行すること。
