@@ -80,6 +80,10 @@
 ---
 
 ## 関連情報
+
 - 複製元リポジトリ：`Okada0102/KEMONOMIERU`
 - 複製日：2026-12-22
-- 動作確認環境（AWS）：`http://16.208.179.149:8080/kemonoMieru/`
+- 動作確認環境（AWS）：https://16.208.179.149/kemonoMieru/
+
+ <img src="qrcode_chrome.png" alt="動作確認用QRコード" width="180"><br>
+ <sub>📱 スマホでのアクセスはこちら</sub>
